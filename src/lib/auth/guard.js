@@ -2,6 +2,7 @@ import "server-only";
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 
 import { audit } from "@/lib/audit";
 import { db } from "@/lib/db";
@@ -42,20 +43,27 @@ const SAFE_USER = {
   mfaSetupAt: true,
 };
 
-/** Resolve the signed-in admin from the access cookie, or null. Never throws. */
-export async function getAdmin() {
+/**
+ * Resolve the signed-in admin from the access cookie, or null. Never throws.
+ * cache(): the layout and the page of one request share a single lookup (never kept across requests).
+ */
+export const getAdmin = cache(async function getAdmin() {
   const store = await cookies();
   const token = store.get(COOKIE.access)?.value;
   if (!token) return null;
   const claims = await verifyAccessToken(token);
   if (!claims) return null;
-  const user = await db.adminUser.findUnique({ where: { id: claims.sub }, select: SAFE_USER });
+  // Both lookups in parallel: one database round trip instead of two.
+  const [user, sessionActive] = await Promise.all([
+    db.adminUser.findUnique({ where: { id: claims.sub }, select: SAFE_USER }),
+    isSessionActive(claims.sid),
+  ]);
   if (!user || user.status !== "ACTIVE") return null;
   if (user.tokenVersion !== claims.tv) return null;
-  if (!(await isSessionActive(claims.sid))) return null;
+  if (!sessionActive) return null;
   // Role comes from the database, not from the token, so a demotion takes effect immediately.
   return { ...user, sessionId: claims.sid, mfaConfigured: user.totpEnabled || user.emailOtpEnabled };
-}
+});
 
 /** Whether the account still has to finish first-login setup (new password + authenticator + recovery codes). */
 export function setupPending(user) {

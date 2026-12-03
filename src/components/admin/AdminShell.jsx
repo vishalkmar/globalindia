@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronRight, ChevronsUpDown, LogOut, Menu, ShieldCheck } from "lucide-react";
-import Link from "next/link";
+import { ChevronRight, ChevronsUpDown, LoaderCircle, LogOut, Menu, ShieldCheck } from "lucide-react";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -21,6 +21,14 @@ const ROLE_LABEL = { SUPER_ADMIN: "Super admin", EDITOR: "Editor", VIEWER: "View
 
 function isActive(pathname, item) {
   return item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
+}
+
+/** Spinner inside the clicked menu link until its page is ready, so one click is clearly enough. */
+function NavPending() {
+  const { pending } = useLinkStatus();
+  return pending ? (
+    <LoaderCircle aria-label="Loading" className="ml-auto size-4 animate-spin text-primary" strokeWidth={2} />
+  ) : null;
 }
 
 function NavList({ user, pathname, onNavigate }) {
@@ -74,6 +82,7 @@ function NavList({ user, pathname, onNavigate }) {
                       ) : null}
                       <Icon aria-hidden="true" className="size-[18px]" strokeWidth={1.5} />
                       {item.label}
+                      <NavPending />
                     </Link>
                   </li>
                 );

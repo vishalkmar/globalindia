@@ -12,6 +12,12 @@ import { cn, formatNumber } from "@/lib/utils";
 import { EmptyState } from "./EmptyState";
 
 /**
+ * Last answer per list address, in this tab's memory only (sign-out does a full reload, which clears it).
+ * Coming back to a list shows the previous rows at once while the fresh ones load.
+ */
+const lastLists = new Map();
+
+/**
  * Server-driven table (Phase 6 todo 05): search (debounced), filters, sortable columns and pagination
  * all happen on the server via ?q=&sort=&dir=&page=&pageSize=&<filter>=.
  *
@@ -44,7 +50,6 @@ export function DataTable({
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState(defaultSort ?? null);
   const [filterValues, setFilterValues] = useState({});
-  const [state, setState] = useState({ loading: true, error: "", data: null });
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -65,6 +70,12 @@ export function DataTable({
     return p.toString();
   }, [page, debounced, sort, filterValues]);
 
+  const url = `${endpoint}?${query}`;
+  const [state, setState] = useState(() => {
+    const data = lastLists.get(url) ?? null;
+    return { loading: !data, error: "", data };
+  });
+
   // Lets the page build links that follow the current search and filters (e.g. "Export this view").
   useEffect(() => {
     onQuery?.(query);
@@ -72,7 +83,13 @@ export function DataTable({
 
   useEffect(() => {
     let live = true;
-    adminJson(`${endpoint}?${query}`).then((res) => {
+    adminJson(url).then((res) => {
+      if (res.ok) {
+        if (lastLists.size > 40) lastLists.clear();
+        lastLists.set(url, res.data);
+      } else {
+        lastLists.delete(url);
+      }
       if (!live) return;
       setState(
         res.ok
@@ -83,7 +100,7 @@ export function DataTable({
     return () => {
       live = false;
     };
-  }, [endpoint, query, reloadKey]);
+  }, [url, reloadKey]);
 
   function toggleSort(key) {
     setPage(1);

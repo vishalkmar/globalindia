@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -77,14 +76,6 @@ export function LoginForm() {
     <AuthCard
       title="Sign in"
       description="Use the email and password for your admin account."
-      footer={
-        <>
-          Forgot your password?{" "}
-          <Link href="/admin/forgot" className="font-semibold text-primary underline underline-offset-4">
-            Reset it
-          </Link>
-        </>
-      }
     >
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         {error ? <Alert tone="error">{error}</Alert> : null}
