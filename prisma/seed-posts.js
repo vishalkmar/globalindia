@@ -49,27 +49,4 @@ export const POSTS = [
       '<p>Keep the material in its original packs, note the batch number, and tell your supplier with photos straight away. With us, quality claims are handled within seven days of delivery, as set out in our <a href="/legal/shipping">shipping and dispatch policy</a>.</p>',
     ].join(""),
   },
-  {
-    slug: "light-liquid-paraffin-grades",
-    title: "Light liquid paraffin grades explained: IP, cosmetic and technical",
-    category: "Buying guides",
-    excerpt:
-      "The same clear oil is sold under three names at three prices. What actually changes between them, and which one your product needs.",
-    daysAgo: 4,
-    body: [
-      "<p>Light liquid paraffin looks the same in every drum: clear, colourless, almost no smell. The differences are in how far it has been refined and what it has been tested for.</p>",
-      "<table><thead><tr><th>Grade</th><th>Typical use</th><th>What it is tested for</th></tr></thead><tbody>",
-      "<tr><td>IP (Indian Pharmacopoeia)</td><td>Baby oil, creams, laxatives, ointments</td><td>The full pharmacopoeia tests, including readily carbonisable substances and sulphur compounds</td></tr>",
-      "<tr><td>Cosmetic white oil</td><td>Hair oil, massage oil, some creams</td><td>Colour, odour, viscosity and basic purity</td></tr>",
-      "<tr><td>Technical white oil</td><td>Textile spinning, rubber, light lubrication</td><td>Viscosity and appearance</td></tr>",
-      "</tbody></table>",
-      "<h2>Which one do you need?</h2>",
-      "<p>If your product is swallowed, used on babies or sold as a medicine, use IP grade and keep the batch COA. For hair and massage oils most brands use cosmetic grade. Technical oil should never go into anything that touches skin.</p>",
-      "<h2>Viscosity is a separate choice</h2>",
-      "<p>Each grade comes in several viscosities, from very thin oils of 3 to 4 cSt at 40 °C to thicker oils above 60 cSt. A thin oil spreads and absorbs quickly; a thicker oil feels richer and stays on the skin longer. Tell us the viscosity your formula uses, or send a sample of your current oil, and we will match it.</p>",
-      "<h2>Why prices differ</h2>",
-      "<p>More refining and more testing cost more, so IP grade is the most expensive. All grades follow base oil and crude prices, which is why quotes are usually held for a short period.</p>",
-      '<p>See our <a href="/products/light-liquid-paraffin">light liquid paraffin range</a> for current grades and pack sizes.</p>',
-    ].join(""),
-  },
 ];

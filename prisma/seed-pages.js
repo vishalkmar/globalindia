@@ -18,7 +18,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "About Global India | Chemical Raw Material Supplier, Burari Road, Delhi",
       description:
-        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. A team of 35, 22 product categories, dispatch across India.",
+        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. A team of 35, surfactants and oleochemicals in stock, dispatch across India.",
       noindex: false,
     },
     sections: [
@@ -30,10 +30,10 @@ export const COMPANY_PAGES = [
       }),
       s("richText", {
         eyebrow: "Our story",
-        title: "From a handful of detergent raw materials to 22 product categories.",
+        title: "From a handful of detergent raw materials to surfactants and oleochemicals.",
         body: [
           "<p>Akash Rathod started Global India in 2002 on Burari Road in North Delhi, supplying a handful of detergent raw materials to small soap and washing-powder makers in the area.</p>",
-          "<p>Customers kept asking for the next thing they needed: glycerine for their soap, paraffin for a cream, propylene glycol for a new product. Over the years the range grew one request at a time, into 22 product categories covering food additives, cosmetic bases, surfactants, paraffins and glycols, industrial and laboratory chemicals, and finished home and auto care products.</p>",
+          "<p>Customers kept asking for the next thing they needed, and the range grew one request at a time. Today we focus on two groups of materials: surfactants (SLES 70%, LABSA and transparent soap base) and oleochemicals (refined and crude glycerine, stearic acid, lauric acid, soap noodles and CAPB).</p>",
           "<p>Today a team of 35 handles sourcing, storage, packing and dispatch. We still serve the one-person soap unit that buys 50 kg at a time, and we now also supply larger plants that order by the drum and the truckload.</p>",
         ].join(""),
         aside: "Most of our customers found us for one product and stayed for ten.",
@@ -73,7 +73,7 @@ export const COMPANY_PAGES = [
         eyebrow: "Company profile",
         title: "Key facts.",
         useBusiness: true,
-        rows: [{ label: "Product categories", value: "22, about 120 products" }],
+        rows: [{ label: "Product categories", value: "Surfactants and oleochemicals" }],
         note: "Details as registered. Ask us for any document you need for vendor registration.",
       }),
       s("visionMission"),
@@ -135,7 +135,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "Why Buy From Global India | Raw Material Supplier in Delhi",
       description:
-        "One supplier for 120+ raw materials, practical pack sizes, COA and SDS with the batch, and written quotes held for the agreed period.",
+        "One supplier for surfactants and oleochemicals, practical pack sizes, COA and SDS with the batch, and written quotes held for the agreed period.",
       noindex: false,
     },
     sections: [
@@ -175,7 +175,7 @@ export const COMPANY_PAGES = [
           {
             icon: "boxes",
             title: "One supplier, many materials",
-            text: "Surfactants, glycols, paraffins and food additives from one desk and one invoice.",
+            text: "Surfactants, glycerine, fatty acids and soap noodles from one desk and one invoice.",
           },
           {
             icon: "package-check",
@@ -298,13 +298,7 @@ export const COMPANY_PAGES = [
           "Alongside our own blends, we hold stock from established producers. These are their products, supplied by us.",
         brands: [
           { name: "Godrej", note: "SLES, AOS, SLS, refined glycerine" },
-          { name: "Tata Chemicals", note: "Soda ash, sodium bicarbonate" },
-          { name: "Cargill", note: "Maltodextrin" },
           { name: "KLK Oleo", note: "Glycerine" },
-          { name: "Wacker", note: "Silicone oil" },
-          { name: "Ajinomoto", note: "Monosodium glutamate" },
-          { name: "Daffodil", note: "Sodium citrate" },
-          { name: "Jayraj", note: "Sodium benzoate" },
           { name: "Wilfarin", note: "Soap noodles" },
         ],
         disclaimer:
@@ -324,17 +318,17 @@ export const COMPANY_PAGES = [
           {
             name: "50 kg bag",
             spec: "HDPE bag with liner",
-            use: "Soda ash, caustic soda flakes and bulk powders.",
+            use: "Stearic acid and soap noodles for regular production.",
           },
           {
             name: "50 L can",
             spec: "HDPE carboy",
-            use: "Paraffin oils and liquids for cosmetic and pharma batches.",
+            use: "Glycerine, CAPB and other liquids for smaller batches.",
           },
           {
             name: "200 L drum",
             spec: "MS / HDPE drum",
-            use: "Glycols, LABSA, SLES and liquids for regular production.",
+            use: "LABSA, SLES, glycerine and CAPB for regular production.",
           },
         ],
       }),
@@ -348,7 +342,7 @@ export const COMPANY_PAGES = [
           },
           {
             q: "Do you supply IP, USP or food grade?",
-            a: "Where the grade exists we say so on the product page and in the quote, for example Light Liquid Paraffin IP or Glycerine 99.5% USP.",
+            a: "Where the grade exists we say so on the product page and in the quote, for example glycerine in IP, BP, USP or CP grade.",
           },
           {
             q: "What if a delivery does not match the COA?",
@@ -418,7 +412,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "Chemical Raw Material Supplier in Delhi | Global India, Burari Road",
       description:
-        "Chemical raw materials from Burari Road, Delhi since 2002: food additives, cosmetic bases, surfactants, paraffins, glycols. 50 kg MOQ, samples, COA.",
+        "Chemical raw materials from Burari Road, Delhi since 2002: SLES, LABSA, CAPB, glycerine, stearic acid, lauric acid and soap noodles. Samples and COA.",
       noindex: false,
     },
     sections: [
@@ -426,7 +420,7 @@ export const COMPANY_PAGES = [
         eyebrow: "Delhi",
         title: "Chemical raw materials from Burari Road, Delhi.",
         intro:
-          "Global India has supplied manufacturers in Delhi since 2002 from our premises at 419, Khasra No-300, Burari Road. One order desk for food additives, cosmetic bases, surfactants, paraffins, glycols and finished home care products.",
+          "Global India has supplied manufacturers in Delhi since 2002 from our premises at 419, Khasra No-300, Burari Road. One order desk for surfactants and oleochemicals.",
       }),
       s("richText", {
         eyebrow: "Why buyers in Delhi use us",
@@ -438,7 +432,7 @@ export const COMPANY_PAGES = [
         ].join(""),
         aside: "Visiting? Call first and we will have the sample or order ready.",
       }),
-      s("productFamilies", { eyebrow: "What we supply in Delhi", title: "Six families of raw materials, one order desk." }),
+      s("productFamilies", { eyebrow: "What we supply in Delhi", title: "Surfactants and oleochemicals from one order desk." }),
       s("ctaBand", {
         eyebrow: "Delhi enquiries",
         title: "Tell us the product, grade and quantity. We reply with a written quote.",
@@ -474,7 +468,7 @@ export const COMPANY_PAGES = [
           "<p>Industries we supply include food and beverage, cosmetics and personal care, pharmaceuticals, detergents and home care, soap making, textiles and automotive care.</p>",
         ].join(""),
       }),
-      s("productFamilies", { eyebrow: "Supplied across NCR", title: "Six families of raw materials, one order desk." }),
+      s("productFamilies", { eyebrow: "Supplied across NCR", title: "Surfactants and oleochemicals from one order desk." }),
       s("ctaBand", {
         eyebrow: "NCR enquiries",
         title: "Planning a first order or a monthly supply? Ask for a quote.",

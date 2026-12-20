@@ -5,75 +5,24 @@
  */
 export const INDUSTRIES = [
   {
-    slug: "food-beverage",
-    name: "Food & Beverage",
-    icon: "utensils",
-    summary:
-      "Xanthan gum, malic acid, citric acid, sodium citrate, MSG, maltodextrin, sorbitol and preservatives.",
-    intro:
-      "Food and beverage makers need ingredients that behave the same in every batch and come with paperwork their FSSAI auditor accepts. We supply food grade acids, gums, sweeteners and preservatives to snack, beverage, confectionery and sauce makers across North India.",
-    needs: [
-      {
-        title: "Food grade only",
-        text: "IP, BP or FCC grade where the standard exists, with the batch COA for your file.",
-      },
-      {
-        title: "Consistent function",
-        text: "The same thickening, sourness or preserving effect every time, so recipes do not need retuning.",
-      },
-      {
-        title: "Clean packing",
-        text: "Lined bags, sealed and labelled with product and batch, stored away from industrial chemicals.",
-      },
-      {
-        title: "Steady supply before the season",
-        text: "Stock held ahead of summer drinks and festival sweets so production is not held up.",
-      },
-    ],
-    products: [
-      "xanthan-gum",
-      "dl-malic-acid",
-      "citric-acid-monohydrate",
-      "citric-acid-anhydrous",
-      "sodium-citrate",
-      "monosodium-glutamate",
-      "maltodextrin",
-      "sorbitol-70-liquid",
-      "sodium-benzoate",
-      "sorbic-acid",
-      "sodium-bicarbonate",
-      "ammonium-bicarbonate",
-    ],
-    faqs: [
-      {
-        q: "Do your food additives come with FSSAI paperwork?",
-        a: "We supply the producer's batch COA and our GST invoice. Your FSSAI licence covers your product; the COA shows the additive meets its food grade standard.",
-      },
-      {
-        q: "Can I buy small quantities for trials?",
-        a: "Yes. Most food additives start at 25 kg, and samples are available for most products.",
-      },
-    ],
-  },
-  {
     slug: "cosmetics-personal-care",
     name: "Cosmetics & Personal Care",
     icon: "droplet",
-    summary: "Light liquid paraffin, glycerine, CAPB, shampoo bases, soap bases and silicone oils.",
+    summary: "Refined glycerine, CAPB, SLES, stearic acid and lauric acid.",
     intro:
-      "Cosmetic and personal care brands, large and small, buy their base oils, humectants and surfactants from us. Most of our customers here make hair oils, creams, shampoos, face washes and private-label products for retail chains.",
+      "Cosmetic and personal care brands, large and small, buy their glycerine, fatty acids and surfactants from us for creams, shampoos, face washes and private-label products.",
     needs: [
       {
         title: "Skin-safe grades",
-        text: "IP or cosmetic grade paraffin, glycerine and propylene glycol, never technical grade.",
+        text: "Glycerine in IP, BP or USP grade and cosmetic grade surfactants, never technical grade.",
       },
       {
         title: "Mild surfactants",
-        text: "SLES, CAPB and shampoo bases that foam well without stripping skin and hair.",
+        text: "SLES and CAPB that foam well without stripping skin and hair.",
       },
       {
         title: "Colour and odour control",
-        text: "Water-white oils and glycerine with low colour, so your fragrance and colour come through as intended.",
+        text: "Clear glycerine with low colour, so your fragrance and colour come through as intended.",
       },
       {
         title: "Documents for retailers",
@@ -81,23 +30,13 @@ export const INDUSTRIES = [
       },
     ],
     products: [
-      "light-liquid-paraffin-ip",
-      "cosmetic-grade-white-oil",
-      "refined-glycerine-99-5-usp",
-      "refined-glycerine-99",
-      "cocamidopropyl-betaine",
-      "hair-shampoo-base",
+      "refined-glycerine",
+      "capb",
       "sles-70",
-      "silicone-oil-350",
-      "propylene-glycol-99",
-      "myristic-acid",
-      "fully-refined-paraffin-wax",
+      "stearic-acid",
+      "lauric-acid",
     ],
     faqs: [
-      {
-        q: "Which paraffin should I use for a baby oil?",
-        a: "Light liquid paraffin IP. Tell us the viscosity of your current oil and we will match it.",
-      },
       {
         q: "Do you supply vegetable glycerine?",
         a: "Most of the glycerine we supply is vegetable derived. Ask for written confirmation with your quote if you need it.",
@@ -108,9 +47,9 @@ export const INDUSTRIES = [
     slug: "pharmaceuticals",
     name: "Pharmaceuticals",
     icon: "pill",
-    summary: "IP and USP grades of paraffin, glycerine, propylene glycol and sorbitol.",
+    summary: "Refined glycerine in IP, BP and USP grade.",
     intro:
-      "Pharmaceutical and nutraceutical units buy pharmacopoeia grade excipients from us: paraffins, glycerine, propylene glycol and sorbitol for syrups, ointments and oral liquids. We supply the grade, the batch COA and clean, sealed packs.",
+      "Pharmaceutical and nutraceutical units buy pharmacopoeia grade glycerine from us for syrups, ointments and oral liquids. We supply the grade, the batch COA and clean, sealed packs.",
     needs: [
       {
         title: "Pharmacopoeia grades",
@@ -130,14 +69,7 @@ export const INDUSTRIES = [
       },
     ],
     products: [
-      "light-liquid-paraffin-ip",
-      "heavy-liquid-paraffin-ip",
-      "white-oil-liquid-paraffin-ip",
-      "pharmaceutical-glycerine-ip",
-      "refined-glycerine-99-5-usp",
-      "propylene-glycol-99",
-      "sorbitol-70-liquid",
-      "isopropyl-alcohol",
+      "refined-glycerine",
     ],
     faqs: [
       {
@@ -150,21 +82,21 @@ export const INDUSTRIES = [
     slug: "detergents-home-care",
     name: "Detergents & Home Care",
     icon: "washing-machine",
-    summary: "SLES, LABSA, AOS, SLS, acid thickeners, foam boosters and phenyl concentrates.",
+    summary: "SLES 70%, LABSA and CAPB for powders, liquids and bars.",
     intro:
-      "From one-room detergent units to regional brands, home care makers are our largest group of customers. We supply the surfactants, builders, thickeners and concentrates for washing powder, cakes, dishwash, floor cleaners and toilet cleaners.",
+      "From one-room detergent units to regional brands, home care makers are our largest group of customers. We supply the surfactants for washing powder, cakes, dishwash and liquid detergent.",
     needs: [
       {
         title: "Active matter you can count on",
-        text: "SLES, LABSA and AOS at their stated active content, so cost per wash stays predictable.",
+        text: "SLES and LABSA at their stated active content, so cost per wash stays predictable.",
       },
       {
-        title: "Every raw material from one desk",
-        text: "Surfactants, soda ash, silicate, thickeners and perfume carriers on one invoice.",
+        title: "Surfactants from one desk",
+        text: "SLES, LABSA and CAPB on one invoice.",
       },
       {
         title: "Help to get started",
-        text: "Starting formulas for common products, and ready bases for units that do not want to handle acid slurry.",
+        text: "Tell us what you make and we will suggest the surfactant and a starting dose.",
       },
       {
         title: "Packs for small units",
@@ -173,24 +105,13 @@ export const INDUSTRIES = [
     ],
     products: [
       "sles-70",
-      "sles-28",
-      "labsa-96",
-      "labsa-90",
-      "aos-powder",
-      "sls-powder",
-      "acid-thickener",
-      "foam-booster",
-      "sodium-silicate",
-      "soda-ash-light",
-      "liquid-detergent-base",
-      "detergent-powder-blend",
-      "white-phenyl-concentrate",
-      "pine-oil-32",
+      "labsa",
+      "capb",
     ],
     faqs: [
       {
         q: "LABSA 90 or LABSA 96?",
-        a: "LABSA 96 has more active matter per kg and usually works out cheaper per wash; LABSA 90 is easier for small units to handle. Tell us your product and we will compare.",
+        a: "The higher grade has more active matter per kg and usually works out cheaper per wash; the lower grade is easier for small units to handle. Tell us your product and we will quote what suits it.",
       },
     ],
   },
@@ -198,13 +119,13 @@ export const INDUSTRIES = [
     slug: "soap-making",
     name: "Soap Making",
     icon: "sparkles",
-    summary: "Natural, goat milk and shea butter soap bases, soap noodles, stearic and lauric acids.",
+    summary: "Transparent soap base, soap noodles 80:20, stearic and lauric acid, glycerine.",
     intro:
       "We supply handmade soap makers, hotel amenity suppliers and toilet soap plants. Melt-and-pour bases suit small batches and gifts; soap noodles and fatty acids suit milled bars made at scale.",
     needs: [
       {
         title: "The right base for the method",
-        text: "Melt-and-pour bases for moulds, soap noodles for plodders and mills.",
+        text: "Transparent melt-and-pour base for moulds, soap noodles for plodders and mills.",
       },
       {
         title: "TFM you can print on the label",
@@ -216,15 +137,11 @@ export const INDUSTRIES = [
       },
     ],
     products: [
-      "melt-and-pour-soap-base",
-      "natural-soap-base-98",
-      "goat-milk-soap-base",
-      "shea-butter-soap-base",
+      "transparent-soap-base",
       "soap-noodles-80-20",
-      "lauric-acid-99",
-      "triple-pressed-stearic-acid",
-      "refined-glycerine-99",
-      "caustic-soda-flakes",
+      "lauric-acid",
+      "stearic-acid",
+      "refined-glycerine",
     ],
     faqs: [
       {
@@ -232,93 +149,5 @@ export const INDUSTRIES = [
         a: "Total fatty matter: the share of the soap that is actual soap. Higher TFM generally means a milder, longer-lasting bar.",
       },
     ],
-  },
-  {
-    slug: "textile-industrial",
-    name: "Textile & Industrial",
-    icon: "factory",
-    summary: "Caustic soda, soda ash, sodium silicate, guar gum, pine oil and solvents.",
-    intro:
-      "Textile processors, paper mills, foundries and general industry buy alkalis, silicates, gums and solvents from us in drums and bags, delivered by road from Delhi.",
-    needs: [
-      { title: "Bulk at a fair price", text: "Full bags and drums priced for regular industrial use." },
-      {
-        title: "Safe handling information",
-        text: "SDS for corrosive and flammable materials, and packs labelled for transport.",
-      },
-      { title: "Reliable dispatch", text: "Material ready when your production schedule needs it." },
-    ],
-    products: [
-      "caustic-soda-flakes",
-      "soda-ash-light",
-      "sodium-silicate",
-      "guar-gum-powder",
-      "pine-oil-32",
-      "hydrogen-peroxide-50",
-      "isopropyl-alcohol",
-      "butyl-cellosolve",
-      "mono-ethylene-glycol",
-      "white-dolomite-powder",
-      "llp-white-oil",
-    ],
-    faqs: [],
-  },
-  {
-    slug: "automotive-care",
-    name: "Automotive Care",
-    icon: "car",
-    summary: "Tyre polish, dashboard polish, car shampoo and silicone emulsions.",
-    intro:
-      "Car washing centres, workshops and auto care brands buy finished polishes and shampoos from us in 5 L cans, and silicone oils and emulsions to make their own.",
-    needs: [
-      {
-        title: "Products that look good and last",
-        text: "Polishes that leave a lasting shine without a greasy finish.",
-      },
-      { title: "Refill sizes", text: "5 L cans that suit washing centres and workshops." },
-      {
-        title: "Raw materials for your own brand",
-        text: "Silicone oil, silicone emulsion, SLES and foam boosters for private label products.",
-      },
-    ],
-    products: [
-      "tyre-polish",
-      "tyre-shiner",
-      "car-dashboard-polish",
-      "motorcycle-polish",
-      "liquid-body-polish",
-      "car-foam-wash-concentrate",
-      "silicone-oil-350",
-      "liquid-silicone-emulsion",
-    ],
-    faqs: [],
-  },
-  {
-    slug: "laboratories",
-    name: "Laboratories",
-    icon: "flask",
-    summary: "Lauric and myristic acids, denatured ethanol, hydrogen peroxide and reagent-grade surfactants.",
-    intro:
-      "College, quality control and R&D laboratories buy smaller quantities of fatty acids, solvents and surfactants from us for testing and pilot batches.",
-    needs: [
-      {
-        title: "Small, clean packs",
-        text: "Quantities that suit a lab, in containers that are clean and clearly labelled.",
-      },
-      { title: "Documents for the record", text: "COA and SDS with every material." },
-      {
-        title: "Licensed supply",
-        text: "Denatured ethanol and other controlled materials supplied only against the licences required.",
-      },
-    ],
-    products: [
-      "lauric-acid-99",
-      "myristic-acid",
-      "denatured-ethanol",
-      "hydrogen-peroxide-50",
-      "sles-28",
-      "isopropyl-alcohol",
-    ],
-    faqs: [],
   },
 ];

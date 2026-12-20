@@ -5,18 +5,17 @@ import Image from "next/image";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import Link from "@/components/ui/SmartLink";
-import { FAMILY_IMAGE, STOCK } from "@/lib/stockImages";
+import { imageForText } from "@/lib/stockImages";
 
 /**
- * Filtered / searched view of the products hub. Loaded on demand (next/dynamic) only when a family
- * filter or a search is active, so the default page ships less JavaScript.
+ * Search results of the products hub. Loaded on demand (next/dynamic) only when a search is active, so the default page ships less JavaScript.
  * @param {{ shown: object[], query: string }} props
  */
 export default function CatalogueResults({ shown, query }) {
   return shown.length ? (
         <div className="flex flex-col gap-16">
           {shown.map((c) => {
-            const photo = FAMILY_IMAGE[c.family] ?? STOCK.labPipette;
+            const photo = imageForText(c.name);
             return (
               <section key={c.id} aria-labelledby={`cat-${c.slug}`} className="flex flex-col gap-6" data-testid="hub-category">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
@@ -51,7 +50,7 @@ export default function CatalogueResults({ shown, query }) {
                 <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {c.products.map((p) => (
                     <li key={p.id} data-reveal>
-                      <ProductCard product={{ ...p, category: { slug: c.slug, name: c.name, family: c.family } }} />
+                      <ProductCard product={{ ...p, category: { slug: c.slug, name: c.name } }} />
                     </li>
                   ))}
                 </ul>

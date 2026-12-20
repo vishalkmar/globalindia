@@ -22,10 +22,10 @@ describe("old site redirects", () => {
 
   it("maps well-known products to their new pages", () => {
     const map = Object.fromEntries(pairs);
-    expect(map["/food-grade-xanthan-gum-13185592.html"]).toBe("/products/thickeners-carbohydrates/xanthan-gum");
-    expect(map["/70-sodium-lauryl-ether-sulphate-13185558.html"]).toBe("/products/anionic-surfactants/sles-70");
-    expect(map["/light-liquid-paraffin-13185566.html"]).toBe("/products/light-liquid-paraffin/light-liquid-paraffin-ip");
-    expect(map["/refined-glycerine.html"]).toBe("/products/refined-glycerine");
+    expect(map["/food-grade-xanthan-gum-13185592.html"]).toBe("/products");
+    expect(map["/70-sodium-lauryl-ether-sulphate-13185558.html"]).toBe("/products/surfactants/sles-70");
+    expect(map["/light-liquid-paraffin-13185566.html"]).toBe("/products");
+    expect(map["/refined-glycerine.html"]).toBe("/products/oleochemicals");
     expect(map["/company-profile.html"]).toBe("/about");
     expect(Object.keys(PRODUCT_MAP)).toHaveLength(123); // one entry per old product URL
   });

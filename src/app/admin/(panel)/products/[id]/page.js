@@ -17,7 +17,7 @@ async function Content({ params }) {
   const user = await requirePermissionPage(isNew ? "create" : "read", "products", `/admin/products/${id}`);
   const categories = await db.productCategory.findMany({
     where: { deletedAt: null },
-    orderBy: [{ family: "asc" }, { order: "asc" }],
+    orderBy: [{ order: "asc" }, { name: "asc" }],
     select: { id: true, name: true, slug: true },
   });
   return (

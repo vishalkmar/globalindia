@@ -9,12 +9,12 @@ import { CountUp } from "@/components/ui/Motion";
 import Link from "@/components/ui/SmartLink";
 import { IconBox } from "@/components/ui/Static";
 import { Accordion } from "@/components/ui/Tabs";
-import { familyByKey } from "@/lib/catalogue/families";
-import { getCatalogueTotals, getFamilyCounts } from "@/lib/sections/data";
+import { getCatalogue } from "@/lib/catalogue/data";
+import { getCatalogueTotals } from "@/lib/sections/data";
 import { iconFor } from "@/lib/sections/icons";
 import { jsonLd } from "@/lib/seo/jsonLd";
 import { getMedia } from "@/lib/site-data";
-import { FAMILY_IMAGE, imageForText, STOCK } from "@/lib/stockImages";
+import { imageForText, STOCK } from "@/lib/stockImages";
 import { cn } from "@/lib/utils";
 
 const hasHeading = (d) => d.eyebrow || d.title || d.intro;
@@ -119,23 +119,22 @@ export async function AboutTeaser({ data, tone }) {
   );
 }
 
-/* 05 — product families with live counts */
+/* 05 — one card per product category, straight from the catalogue */
 export async function ProductFamilies({ data, tone }) {
-  const counts = data.showCounts ? await getFamilyCounts() : {};
+  const categories = (await getCatalogue()).filter((c) => c.products.length);
+  if (!categories.length) return null;
   return (
     <Section tone={tone}>
       <Container className="flex flex-col gap-10">
         <Heading d={data} />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {data.items.map((item) => {
-            const fam = familyByKey(item.family);
-            if (!fam) return null;
-            const count = counts[item.family] ?? 0;
-            const photo = FAMILY_IMAGE[item.family] ?? STOCK.labPipette;
+        <ul className={cn("grid gap-5 sm:grid-cols-2", categories.length > 2 && "lg:grid-cols-3")}>
+          {categories.map((c) => {
+            const count = c.products.length;
+            const photo = imageForText(c.name);
             return (
-              <li data-reveal key={item.family}>
+              <li data-reveal key={c.id}>
                 <Link
-                  href={`/products?family=${fam.slug}`}
+                  href={`/products/${c.slug}`}
                   className="group relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-[calc(var(--r-card)+4px)] p-6 text-white shadow-md transition-shadow duration-300 hover:shadow-lg"
                 >
                   <Image
@@ -149,21 +148,15 @@ export async function ProductFamilies({ data, tone }) {
                     aria-hidden="true"
                     className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(0_0_0/0.05)_0%,rgb(0_0_0/0.25)_40%,color-mix(in_oklab,var(--c-band)_94%,black)_100%)]"
                   />
-                  {data.showCounts && count > 0 ? (
+                  {data.showCounts ? (
                     <span className="absolute top-4 right-4 rounded-pill bg-white/90 px-3 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur">
-                      {count} products
+                      {count} {count === 1 ? "product" : "products"}
                     </span>
                   ) : null}
-                  <span className="absolute top-4 left-4 inline-flex size-10 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur">
-                    {(() => {
-                      const Icon = iconFor(fam.icon);
-                      return <Icon aria-hidden="true" className="size-5 text-white" strokeWidth={1.75} />;
-                    })()}
-                  </span>
-                  <h3 className="text-h3 text-white">{item.title}</h3>
-                  {item.text ? (
-                    <p className="mt-2 line-clamp-2 text-[0.9375rem] leading-relaxed text-white/80">{item.text}</p>
-                  ) : null}
+                  <h3 className="text-h3 text-white">{c.name}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/80">
+                    {c.products.map((p) => p.name).join(", ")}
+                  </p>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white">
                     See the range
                     <span className="inline-flex size-7 items-center justify-center rounded-full bg-white text-primary transition-transform duration-300 group-hover:translate-x-1">

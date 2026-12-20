@@ -102,14 +102,10 @@ describe("seed content", () => {
     const all = JSON.stringify([INDUSTRIES, POSTS, FAQS, LEGAL_PAGES]);
     expect(all).not.toMatch(/lorem|ipsum|TODO|\bTBD\b/i);
     expect(INDUSTRIES.map((i) => i.slug)).toEqual([
-      "food-beverage",
       "cosmetics-personal-care",
       "pharmaceuticals",
       "detergents-home-care",
       "soap-making",
-      "textile-industrial",
-      "automotive-care",
-      "laboratories",
     ]);
   });
 });

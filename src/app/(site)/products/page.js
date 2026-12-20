@@ -1,6 +1,4 @@
-import { Suspense } from "react";
-
-import { CatalogueBrowser, CatalogueBrowserWithUrl } from "@/components/catalogue/CatalogueBrowser";
+import { CatalogueBrowser } from "@/components/catalogue/CatalogueBrowser";
 import { ProductShowcase } from "@/components/catalogue/ProductShowcase";
 import { CtaBand } from "@/components/sections/ContentSections";
 import { PhotoHero } from "@/components/site/PhotoHero";
@@ -15,11 +13,11 @@ import { STOCK } from "@/lib/stockImages";
 export const metadata = {
   title: "Products: Chemical Raw Materials in Delhi",
   description:
-    "Surfactants, glycols, paraffins, glycerine, food additives, soap bases and finished home care products. Grades, CAS numbers and pack sizes, with COA and SDS on request.",
+    "SLES, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles and soap base. Grades, CAS numbers and pack sizes, with COA and SDS on request.",
   alternates: { canonical: "/products" },
 };
 
-/** Products hub (Phase 12 todo 17): family filters, instant search, every category with its products. */
+/** Products hub (Phase 12 todo 17): instant search, every category with its products. */
 export default async function ProductsPage() {
   const [categories, chrome] = await Promise.all([getCatalogue(), getSiteChrome()]);
   const total = categories.reduce((n, c) => n + c.products.length, 0);
@@ -45,14 +43,14 @@ export default async function ProductsPage() {
         title={
           total ? `${total} raw materials, ${categories.length} categories, one supplier.` : "Our product catalogue."
         }
-        lead="Pick a family or type what you are looking for. Every product page lists the grade, CAS number, pack sizes and minimum order. Ask for the COA and SDS with your quote."
+        lead="Pick a category or type what you are looking for. Every product page lists the grade, CAS number, pack sizes and minimum order. Ask for the COA and SDS with your quote."
       >
         <ul className="mt-2 flex flex-wrap gap-2" aria-label="Catalogue at a glance">
           {[
             `${total} products`,
             `${categories.length} categories`,
             "COA and SDS on request",
-            "25 kg to 200 L packs",
+            "Small and bulk packs",
           ].map((t) => (
             <li
               key={t}
@@ -66,17 +64,9 @@ export default async function ProductsPage() {
       <Section>
         <Container>
           {categories.length ? (
-            <Suspense
-                fallback={
-                  <CatalogueBrowser categories={categories}>
-                    <ProductShowcase categories={categories} />
-                  </CatalogueBrowser>
-                }
-              >
-              <CatalogueBrowserWithUrl categories={categories}>
-                <ProductShowcase categories={categories} />
-              </CatalogueBrowserWithUrl>
-            </Suspense>
+            <CatalogueBrowser categories={categories}>
+              <ProductShowcase categories={categories} />
+            </CatalogueBrowser>
           ) : (
             <p className="text-muted">The catalogue is being updated. Please call us for current stock.</p>
           )}

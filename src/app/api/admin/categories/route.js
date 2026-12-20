@@ -8,12 +8,12 @@ import { saveRevision } from "@/lib/revisions";
 import { sanitizeRichText } from "@/lib/security/sanitize";
 import { categorySchema } from "@/lib/validation/catalogue";
 
-/** GET /api/admin/categories — every category (drafts included) in family order, with product counts. */
+/** GET /api/admin/categories — every category (drafts included) in site order, with product counts. */
 export const GET = route(async () => {
   await requirePermission("read", "categories");
   const rows = await db.productCategory.findMany({
     where: { deletedAt: null },
-    orderBy: [{ family: "asc" }, { order: "asc" }, { name: "asc" }],
+    orderBy: [{ order: "asc" }, { name: "asc" }],
     select: {
       id: true,
       slug: true,
@@ -41,7 +41,7 @@ export const POST = route(async (req) => {
   await assertSlugFree("productCategory", data.slug);
   await assertMediaRefs([{ path: "imageId", id: data.imageId, kind: "image" }]);
   const last = await db.productCategory.aggregate({
-    where: { family: data.family, deletedAt: null },
+    where: { deletedAt: null },
     _max: { order: true },
   });
 

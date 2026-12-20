@@ -80,12 +80,27 @@ export const MENU_DEFAULTS = {
     { label: "Contact", href: "/contact", children: [] },
   ],
   MEGA: [
-    { label: "Food Ingredients & Additives", href: "/products?family=food", children: [] },
-    { label: "Personal Care & Cosmetic Bases", href: "/products?family=personal-care", children: [] },
-    { label: "Detergent & Surfactant Raw Materials", href: "/products?family=detergent", children: [] },
-    { label: "Paraffins, Oils & Glycols", href: "/products?family=paraffins-oils-glycols", children: [] },
-    { label: "Industrial & Laboratory Chemicals", href: "/products?family=industrial-lab", children: [] },
-    { label: "Finished Home & Auto Care", href: "/products?family=home-auto-care", children: [] },
+    {
+      label: "Surfactants",
+      href: "/products/surfactants",
+      children: [
+        { label: "SLES 70%", href: "/products/surfactants/sles-70" },
+        { label: "LABSA", href: "/products/surfactants/labsa" },
+        { label: "Transparent Soap Base", href: "/products/surfactants/transparent-soap-base" },
+      ],
+    },
+    {
+      label: "Oleochemicals",
+      href: "/products/oleochemicals",
+      children: [
+        { label: "Refined Glycerine", href: "/products/oleochemicals/refined-glycerine" },
+        { label: "Stearic Acid", href: "/products/oleochemicals/stearic-acid" },
+        { label: "Soap Noodles 80:20", href: "/products/oleochemicals/soap-noodles-80-20" },
+        { label: "Lauric Acid", href: "/products/oleochemicals/lauric-acid" },
+        { label: "CAPB", href: "/products/oleochemicals/capb" },
+        { label: "Crude Glycerine", href: "/products/oleochemicals/crude-glycerine" },
+      ],
+    },
   ],
   FOOTER_QUICK: [
     { label: "About us", href: "/about" },
@@ -100,10 +115,8 @@ export const MENU_DEFAULTS = {
     { label: "Contact", href: "/contact" },
   ],
   FOOTER_PRODUCTS: [
-    { label: "Light Liquid Paraffin", href: "/products/light-liquid-paraffin" },
-    { label: "Refined Glycerine", href: "/products/refined-glycerine" },
-    { label: "Detergent raw materials", href: "/products/detergent-raw-material" },
-    { label: "Food additives", href: "/products/food-additive" },
+    { label: "Surfactants", href: "/products/surfactants" },
+    { label: "Oleochemicals", href: "/products/oleochemicals" },
     { label: "All products", href: "/products" },
   ],
   FOOTER_LEGAL: [

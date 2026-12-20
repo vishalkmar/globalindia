@@ -191,7 +191,7 @@ export const FAQS = [
   [
     "Ordering",
     "What is the minimum order?",
-    "For most products 50 kg, and 25 kg for some soap bases and powders. Finished home care products start at four 5 L cans. Each product page shows its MOQ.",
+    "For most products 50 kg, and less for some such as lauric acid and soap base. Each product page shows its MOQ where one applies.",
   ],
   [
     "Ordering",
@@ -236,7 +236,7 @@ export const FAQS = [
   [
     "Quality",
     "Do you manufacture these products?",
-    "Most products are sourced from established producers and we say so. Some blends, bases and finished home care products are made or packed by us; each product page says which.",
+    "Most products are sourced from established producers and we say so. Some bases are made or packed by us; each product page says which.",
   ],
   [
     "Payments",

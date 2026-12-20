@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createSession } from "@/lib/auth/session";
 import { parseCsv, parseCsvObjects, toCsv } from "@/lib/csv";
 import { db } from "@/lib/db";
+import { MENU_DEFAULTS } from "@/lib/settings/menus";
 import { categorySchema, isValidCas, productSchema, slugify } from "@/lib/validation/catalogue";
 
 import { CATEGORIES, PRODUCTS } from "../../prisma/seed-catalogue.js";
@@ -57,9 +58,9 @@ function productBody(over = {}) {
 }
 
 describe("seed catalogue", () => {
-  it("22 categories over the six families, every product valid with a correct CAS check digit", () => {
-    expect(CATEGORIES).toHaveLength(22);
-    expect(new Set(CATEGORIES.map((c) => c[2])).size).toBe(6);
+  it("the owner's two categories and nine products, all valid with a correct CAS check digit", () => {
+    expect(CATEGORIES.map((c) => c[0])).toEqual(["surfactants", "oleochemicals"]);
+    expect(PRODUCTS).toHaveLength(9);
     for (const p of PRODUCTS) if (p.cas) expect(isValidCas(p.cas), `${p.n} ${p.cas}`).toBe(true);
     expect(new Set(PRODUCTS.map((p) => p.s)).size).toBe(PRODUCTS.length);
     for (const [slug] of CATEGORIES)
@@ -82,10 +83,10 @@ describe("seed catalogue", () => {
     }
   });
 
-  it("keeps the category slugs the footer links to", () => {
-    const slugs = CATEGORIES.map((c) => c[0]);
-    for (const s of ["light-liquid-paraffin", "refined-glycerine", "detergent-raw-material", "food-additive"])
-      expect(slugs).toContain(s);
+  it("every product menu link points at a real category or product", () => {
+    const paths = new Set(["/products", ...CATEGORIES.map((c) => `/products/${c[0]}`), ...PRODUCTS.map((p) => `/products/${p.c}/${p.s}`)]);
+    for (const item of [...MENU_DEFAULTS.MEGA, ...MENU_DEFAULTS.FOOTER_PRODUCTS])
+      for (const { href } of [item, ...(item.children ?? [])]) expect(paths.has(href), href).toBe(true);
   });
 });
 
@@ -211,25 +212,21 @@ describe("categories API", () => {
     expect((await res.json()).error).toMatch(/Move or delete its 1 product/);
   });
 
-  it("reorders one family at a time and refuses mixed or partial lists", async () => {
+  it("reorders every live category and refuses a partial list", async () => {
     const food = await db.productCategory.findMany({
-      where: { family: "FOOD", deletedAt: null },
+      where: { deletedAt: null },
       orderBy: { order: "asc" },
       select: { id: true },
     });
     const ids = food.map((c) => c.id).reverse();
     expect((await (await reorder()).PUT(req("PUT", { ids }))).status).toBe(200);
     const after = await db.productCategory.findMany({
-      where: { family: "FOOD", deletedAt: null },
+      where: { deletedAt: null },
       orderBy: { order: "asc" },
       select: { id: true },
     });
     expect(after.map((c) => c.id)).toEqual(ids);
     expect((await (await reorder()).PUT(req("PUT", { ids: ids.slice(1) }))).status).toBe(400);
-    const other = await db.productCategory.create({
-      data: { name: "Other family", slug: `other-${stamp}`, family: "DETERGENT" },
-    });
-    expect((await (await reorder()).PUT(req("PUT", { ids: [...ids, other.id] }))).status).toBe(400);
   });
 });
 

@@ -49,19 +49,12 @@ export const PUT = route(async (req, ctx) => {
   await assertSlugFree("productCategory", data.slug, before.id);
   await assertMediaRefs([{ path: "imageId", id: data.imageId, kind: "image" }]);
   const guide = sanitizeRichText(data.guide);
-  const familyChanged = data.family !== before.family;
-  const last = familyChanged
-    ? await db.productCategory.aggregate({
-        where: { family: data.family, deletedAt: null },
-        _max: { order: true },
-      })
-    : null;
 
   let moved = false;
   await db.$transaction(async (tx) => {
     await tx.productCategory.update({
       where: { id: before.id },
-      data: { ...data, guide, ...(familyChanged ? { order: (last._max.order ?? -1) + 1 } : {}) },
+      data: { ...data, guide },
     });
     if (data.slug !== before.slug) {
       const products = await tx.product.findMany({

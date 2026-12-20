@@ -34,21 +34,13 @@ export const STOCK = {
   labGlass: { src: "/images/insights/lab.webp", alt: "Clean laboratory glassware" },
 };
 
-export const FAMILY_IMAGE = {
-  FOOD: STOCK.food,
-  PERSONAL_CARE: STOCK.cosmetics,
-  DETERGENT: STOCK.cleaning,
-  PARAFFINS_OILS_GLYCOLS: STOCK.oils,
-  INDUSTRIAL_LAB: STOCK.labPipette,
-  HOME_AUTO_CARE: STOCK.carCare,
-};
-
 const KEYWORDS = [
   [/food|beverage|flavou?r|bakery/i, STOCK.food],
   [/cosmetic|personal|skin|hair/i, STOCK.cosmetics],
   [/pharma|medic|drug/i, STOCK.pharma],
   [/soap/i, STOCK.soap],
   [/detergent|surfactant|clean|home care/i, STOCK.cleaning],
+  [/oleo/i, STOCK.labBench],
   [/auto|car|vehicle/i, STOCK.carCare],
   [/lab|research|testing/i, STOCK.labMicroscope],
   [/paraffin|oil|glycol|wax|lubric/i, STOCK.oils],
@@ -62,31 +54,22 @@ export function imageForText(text, fallback = STOCK.labPipette) {
 
 const pic = (src, alt) => ({ src, alt });
 
-/** Several photos per family so neighbouring cards do not all show the same picture. */
-const FAMILY_POOL = {
-  FOOD: [STOCK.food, pic("/images/industries/food.webp", "Food-grade powder in a scoop")],
-  PERSONAL_CARE: [STOCK.cosmetics, pic("/images/industries/cosmetics.webp", "Cosmetic cream base")],
-  DETERGENT: [STOCK.cleaning, pic("/images/industries/cleaning.webp", "Foaming surfactant liquid"), STOCK.soap],
-  PARAFFINS_OILS_GLYCOLS: [
-    STOCK.oils,
-    pic("/images/insights/paraffin.webp", "Drum of light liquid paraffin"),
-    STOCK.tanks,
-  ],
-  INDUSTRIAL_LAB: [STOCK.labPipette, STOCK.labFlasks, STOCK.labGlass, STOCK.labBench, STOCK.microscopes],
-  HOME_AUTO_CARE: [STOCK.carCare, pic("/images/industries/automotive.webp", "Car tyre"), STOCK.cleaning],
-};
+/** Default photo by product name (first match wins); an uploaded photo always replaces it. */
+const PRODUCT_PHOTOS = [
+  [/crude/i, STOCK.ibcStore],
+  [/glycerin/i, STOCK.labGlass],
+  [/noodle/i, pic("/images/industries/soap.webp", "Soap bars with foam")],
+  [/transparent|soap base/i, STOCK.soap],
+  [/stearic/i, pic("/images/industries/cosmetics.webp", "White cream")],
+  [/lauric/i, STOCK.labBench],
+  [/betaine|capb/i, STOCK.cosmetics],
+  [/labsa|sulphonic/i, STOCK.drumsWarehouse],
+  [/sles|sulphate/i, pic("/images/industries/cleaning.webp", "Foaming surfactant liquid")],
+];
 
-const hash = (key = "") => {
-  let h = 0;
-  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return h;
-};
-
-/** Default photo for a product card: a stable pick from the family's photos, else by category name. */
+/** Default photo for a product card: by product name, else by category name. */
 export function imageForProduct(product) {
-  const pool = FAMILY_POOL[product?.category?.family];
-  if (pool) return pool[hash(product.slug) % pool.length];
-  return imageForText(product?.category?.name);
+  return PRODUCT_PHOTOS.find(([re]) => re.test(product?.name ?? ""))?.[1] ?? imageForText(product?.category?.name);
 }
 
 /** Rotating defaults for article covers. */

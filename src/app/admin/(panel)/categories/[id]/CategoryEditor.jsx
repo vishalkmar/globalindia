@@ -13,14 +13,12 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/Feedback";
 import { Alert, Skeleton } from "@/components/ui/Static";
-import { FAMILIES } from "@/lib/catalogue/families";
 import { adminJson } from "@/lib/client/adminFetch";
 import { categorySchema, slugify } from "@/lib/validation/catalogue";
 
 const EMPTY = {
   name: "",
   slug: "",
-  family: "",
   intro: "",
   guide: "",
   faqs: [],
@@ -39,14 +37,6 @@ const fields = (isNew, canPublish) => [
     hint: isNew
       ? "Filled from the name; you can change it."
       : "Changing it adds a redirect from the old address automatically.",
-  },
-  {
-    name: "family",
-    label: "Family",
-    type: "select",
-    required: true,
-    placeholder: "Choose a family",
-    options: FAMILIES.map((f) => ({ value: f.key, label: f.name })),
   },
   {
     name: "status",

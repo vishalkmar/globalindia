@@ -11,13 +11,12 @@ import { Container, Section } from "@/components/ui/Layout";
 import Link from "@/components/ui/SmartLink";
 import { Table } from "@/components/ui/Table";
 import { findRedirect, getCategoryPage, getCategorySlugs } from "@/lib/catalogue/data";
-import { familyByKey } from "@/lib/catalogue/families";
 import { siteUrl } from "@/lib/env";
 import { SECTIONS } from "@/lib/sections/registry";
 import { sanitizeRichText } from "@/lib/security/sanitize";
 import { jsonLd } from "@/lib/seo/jsonLd";
 import { getSiteChrome } from "@/lib/site-chrome";
-import { FAMILY_IMAGE, imageForText, STOCK } from "@/lib/stockImages";
+import { imageForText } from "@/lib/stockImages";
 import { SLUG_RE } from "@/lib/validation/catalogue";
 
 /**
@@ -58,7 +57,6 @@ export default async function CategoryPage({ params }) {
     notFound();
   }
   const chrome = await getSiteChrome();
-  const family = familyByKey(c.family);
   const guide = sanitizeRichText(c.guide ?? "");
   const base = siteUrl();
 
@@ -95,13 +93,12 @@ export default async function CategoryPage({ params }) {
   return (
     <>
       <PhotoHero
-        photo={c.image ? { src: c.image.url } : (FAMILY_IMAGE[c.family] ?? STOCK.labPipette)}
+        photo={c.image ? { src: c.image.url } : imageForText(c.name)}
         crumbs={[
           { label: "Products", href: "/products" },
-          { label: family?.name ?? "Family", href: `/products?family=${family?.slug ?? ""}` },
           { label: c.name },
         ]}
-        eyebrow={family?.name}
+        eyebrow="Product category"
         title={c.name}
         lead={c.intro}
         aside={
@@ -109,7 +106,7 @@ export default async function CategoryPage({ params }) {
             {[
               [String(c.products.length), c.products.length === 1 ? "Product in stock" : "Products in stock"],
               ["COA", "With every batch"],
-              ["25 kg+", "Pack sizes"],
+              ["GST", "Invoice every time"],
               ["7 days", "Usual dispatch"],
             ].map(([v, k]) => (
               <div
@@ -153,7 +150,7 @@ export default async function CategoryPage({ params }) {
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {c.products.map((p) => (
                   <li key={p.id} data-reveal>
-                    <ProductCard product={{ ...p, category: { slug: c.slug, name: c.name, family: c.family } }} />
+                    <ProductCard product={{ ...p, category: { slug: c.slug, name: c.name } }} />
                   </li>
                 ))}
               </ul>
@@ -212,7 +209,7 @@ export default async function CategoryPage({ params }) {
         <Section tone={guide && !c.faqs.length ? "white" : "surface"} aria-labelledby="related-title">
           <Container className="flex flex-col gap-6">
             <h2 id="related-title" className="text-h3">
-              More in {family?.name}
+              More categories
             </h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {c.related.map((r) => (
@@ -223,7 +220,7 @@ export default async function CategoryPage({ params }) {
                   >
                     <span className="relative size-16 shrink-0 overflow-hidden rounded-btn">
                       <Image
-                        src={imageForText(r.name, FAMILY_IMAGE[c.family] ?? STOCK.labPipette).src}
+                        src={imageForText(r.name).src}
                         alt=""
                         fill
                         sizes="64px"

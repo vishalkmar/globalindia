@@ -47,7 +47,7 @@ const bool = (v, fallback) => {
 export async function exportProductsCsv() {
   const rows = await db.product.findMany({
     where: { deletedAt: null },
-    orderBy: [{ category: { family: "asc" } }, { category: { order: "asc" } }, { order: "asc" }],
+    orderBy: [{ category: { order: "asc" } }, { order: "asc" }],
     include: { category: { select: { slug: true } } },
   });
   return toCsv(

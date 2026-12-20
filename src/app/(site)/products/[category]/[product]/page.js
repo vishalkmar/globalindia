@@ -30,7 +30,6 @@ import { Container, Section } from "@/components/ui/Layout";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { Accordion } from "@/components/ui/Tabs";
 import { findRedirect, getProductPage, getProductParams } from "@/lib/catalogue/data";
-import { familyByKey } from "@/lib/catalogue/families";
 import { buildGuide, introFor } from "@/lib/catalogue/guide";
 import { getIndustriesForProduct } from "@/lib/content/data";
 import { siteUrl } from "@/lib/env";
@@ -113,7 +112,6 @@ export default async function ProductPage({ params }) {
   if (p.category.slug !== category) permanentRedirect(`/products/${p.category.slug}/${p.slug}`);
 
   const [chrome, industries] = await Promise.all([getSiteChrome(), getIndustriesForProduct(p.id)]);
-  const family = familyByKey(p.category.family);
   const guide = buildGuide(p, { categorySlug: p.category.slug });
   const base = siteUrl();
   const url = `${base}/products/${p.category.slug}/${p.slug}`;

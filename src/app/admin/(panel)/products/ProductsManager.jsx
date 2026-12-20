@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/Feedback";
 import { Alert } from "@/components/ui/Static";
-import { FAMILIES } from "@/lib/catalogue/families";
 import { adminJson } from "@/lib/client/adminFetch";
 
 const when = (d) => new Intl.DateTimeFormat("en-IN", { dateStyle: "medium" }).format(new Date(d));
@@ -142,7 +141,7 @@ function ImportDialog({ open, onClose, onDone }) {
   );
 }
 
-/** Products list (Phase 12 todo 04): search by name, slug or CAS; filter by family, category, status, featured. */
+/** Products list (Phase 12 todo 04): search by name, slug or CAS; filter by category, status, featured. */
 export function ProductsManager({ categories, perms }) {
   const [importing, setImporting] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -215,11 +214,6 @@ export function ProductsManager({ categories, perms }) {
         reloadKey={reloadKey}
         rowHref={(p) => `/admin/products/${p.id}`}
         filters={[
-          {
-            key: "family",
-            label: "Families",
-            options: FAMILIES.map((f) => ({ value: f.key, label: f.name })),
-          },
           {
             key: "category",
             label: "Categories",

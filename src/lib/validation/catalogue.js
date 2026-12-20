@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { FAMILY_KEYS } from "../catalogue/families.js";
+import { DEFAULT_FAMILY, FAMILY_KEYS } from "../catalogue/families.js";
 
 /**
  * Catalogue schemas (Phase 12). Pure: shared by the admin forms (client), the API (server) and the
@@ -74,7 +74,7 @@ const faqSchema = z
 export const categorySchema = z.strictObject({
   name: required(80, "Enter the category name."),
   slug: slugSchema,
-  family: z.enum(FAMILY_KEYS, { error: "Choose a family." }),
+  family: z.enum(FAMILY_KEYS).default(DEFAULT_FAMILY), // legacy column, not shown anywhere
   intro: optional(600),
   guide: z.string().max(20_000, "The buying guide is too long.").default(""),
   faqs: faqSchema.default([]),
@@ -208,5 +208,5 @@ export const productSchema = z
     });
   });
 
-/** Category reorder: ids in the new order (one family at a time or all). */
+/** Category reorder: ids in the new order (every live category). */
 export const reorderSchema = z.strictObject({ ids: z.array(idSchema).min(1).max(500) });

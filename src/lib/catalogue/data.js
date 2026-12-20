@@ -95,7 +95,7 @@ export async function getCategoryPage(slug) {
       });
       if (!category) return null;
       const related = await db.productCategory.findMany({
-        where: { ...PUBLISHED, family: category.family, id: { not: category.id } },
+        where: { ...PUBLISHED, id: { not: category.id } },
         orderBy: [{ order: "asc" }, { name: "asc" }],
         select: { slug: true, name: true, _count: { select: { products: { where: PUBLISHED } } } },
       });
@@ -111,9 +111,9 @@ export async function getCategorySlugs() {
     "categorySlugs",
     async () => {
       const rows = await db.productCategory.findMany({ where: PUBLISHED, select: { slug: true } });
-      return rows.length ? rows.map((r) => r.slug) : ["light-liquid-paraffin"];
+      return rows.length ? rows.map((r) => r.slug) : ["surfactants"];
     },
-    ["light-liquid-paraffin"],
+    ["surfactants"],
   );
 }
 
@@ -202,7 +202,7 @@ export async function getProductPage(slug) {
           where: {
             ...PUBLISHED,
             id: { notIn: [p.id, ...related.map((r) => r.id)] },
-            category: { ...PUBLISHED, family: p.category.family },
+            category: PUBLISHED,
           },
           orderBy: [{ featured: "desc" }, { order: "asc" }],
           take: 6 - related.length,
@@ -224,7 +224,7 @@ export async function getProductPage(slug) {
 
 /** [category, product] pairs to prerender (at least one, as Cache Components requires). */
 export async function getProductParams() {
-  const fallback = [{ category: "light-liquid-paraffin", product: "light-liquid-paraffin-ip" }];
+  const fallback = [{ category: "surfactants", product: "sles-70" }];
   return safe(
     "productParams",
     async () => {

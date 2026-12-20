@@ -21,7 +21,7 @@ async function Content({ params }) {
   );
   const products = await db.product.findMany({
     where: { deletedAt: null },
-    orderBy: [{ category: { family: "asc" } }, { name: "asc" }],
+    orderBy: [{ category: { order: "asc" } }, { name: "asc" }],
     select: { id: true, name: true, category: { select: { name: true } } },
   });
   return (

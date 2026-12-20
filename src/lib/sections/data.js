@@ -50,25 +50,6 @@ export async function getFeaturedProducts(limit = 6) {
   );
 }
 
-/** Published product count per family key, e.g. { FOOD: 18, ... }. */
-export async function getFamilyCounts() {
-  "use cache";
-  tag(TAGS.products, TAGS.categories);
-  return safe(
-    "familyCounts",
-    async () => {
-      const cats = await db.productCategory.findMany({
-        where: PUBLISHED,
-        select: { family: true, _count: { select: { products: { where: PUBLISHED } } } },
-      });
-      const out = {};
-      for (const c of cats) out[c.family] = (out[c.family] ?? 0) + c._count.products;
-      return out;
-    },
-    {},
-  );
-}
-
 export async function getCatalogueTotals() {
   "use cache";
   tag(TAGS.products, TAGS.categories);

@@ -4,7 +4,7 @@ import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, ReceiptText, Tru
 import Image from "next/image";
 import { Suspense } from "react";
 
-import { LazyEnquiryForms } from "@/components/enquiry/LazyEnquiryForms";
+import { LazyWhatsAppForm } from "@/components/enquiry/LazyWhatsAppForm";
 import { MapEmbed } from "@/components/enquiry/MapEmbed";
 import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { Button } from "@/components/ui/Button";
@@ -14,7 +14,7 @@ import { getSetting } from "@/lib/site-data";
 export const metadata = {
   title: "Contact Us and Request a Quote",
   description:
-    "Request a quote, a sample or a callback from Global India, Burari Road, Delhi. Call +91 80717 79152, Monday to Saturday, 10 am to 7 pm.",
+    "Ask Global India, Burari Road, Delhi for a quote or a sample on WhatsApp. Or call +91 80717 79152, Monday to Saturday, 10 am to 7 pm.",
   alternates: { canonical: "/contact" },
 };
 
@@ -30,7 +30,7 @@ function Tile({ icon: Icon, title, children }) {
   );
 }
 
-/** Contact page (Phase 14 todo 01): tiles from Business details, click-to-load map, the four forms. */
+/** Contact page (Phase 14 todo 01): tiles from Business details, click-to-load map, one form that opens WhatsApp. */
 export default async function ContactPage() {
   const [business, catalogue] = await Promise.all([getSetting("business"), getCatalogue()]);
   const a = business.address;
@@ -42,8 +42,6 @@ export default async function ContactPage() {
       slug: p.slug,
       name: p.name,
       category: c.name,
-      packSizes: p.packSizes,
-      grade: p.grade,
     })),
   );
   const query = encodeURIComponent(`${business.name}, ${address}`);
@@ -112,13 +110,13 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="gi-contact-enquiry" aria-label="Contact and enquiry forms">
+      <section className="gi-contact-enquiry" aria-label="Contact form and details">
         <div className="gi-contact-enquiry-grid">
-          {/* Height reserved for the lazily loaded forms so nothing below jumps (CLS, Phase 31 todo 16). */}
+          {/* Height reserved for the lazily loaded form so nothing below jumps (CLS, Phase 31 todo 16). */}
           <div id="quote" className="gi-contact-form-wrap">
-            <h2 className="sr-only">Enquiry forms</h2>
+            <h2 className="sr-only">Contact form</h2>
             <Suspense fallback={<p className="text-muted">Loading the form…</p>}>
-              <LazyEnquiryForms products={products} />
+              <LazyWhatsAppForm products={products} number={business.whatsapp} phone={phone} />
             </Suspense>
           </div>
           <aside className="gi-contact-details" aria-label="Contact details">

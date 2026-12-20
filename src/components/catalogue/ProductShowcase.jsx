@@ -1,16 +1,13 @@
-import { ArrowRight, BadgeCheck, PackageCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import Image from "next/image";
-import { createElement } from "react";
 
-import { ProductCard, ProductRowCard } from "@/components/site/ProductCard";
+import { ProductCard } from "@/components/site/ProductCard";
 import { Carousel } from "@/components/ui/Carousel";
 import { MediaImage } from "@/components/ui/MediaImage";
 import Link from "@/components/ui/SmartLink";
-import { FAMILIES } from "@/lib/catalogue/families";
-import { iconFor } from "@/lib/sections/icons";
-import { FAMILY_IMAGE, imageForProduct, STOCK } from "@/lib/stockImages";
+import { imageForProduct, imageForText } from "@/lib/stockImages";
 
-const withCategory = (p, c) => ({ ...p, category: { slug: c.slug, name: c.name, family: c.family } });
+const withCategory = (p, c) => ({ ...p, category: { slug: c.slug, name: c.name } });
 
 /** One large slide: photo on the left, the product's facts and actions on a dark panel on the right. */
 function FeaturedSlide({ p, index, total }) {
@@ -32,7 +29,7 @@ function FeaturedSlide({ p, index, total }) {
             />
           )}
           <span className="absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-pill bg-white/92 px-3 py-1 text-xs font-bold text-primary shadow-sm">
-            <BadgeCheck aria-hidden="true" className="size-3.5" /> Most ordered
+            <BadgeCheck aria-hidden="true" className="size-3.5" /> Popular
           </span>
         </div>
         <div className="relative flex flex-col justify-center gap-4 bg-[radial-gradient(80%_90%_at_100%_0%,color-mix(in_oklab,var(--c-accent)_24%,transparent),transparent_60%)] p-7 md:p-10">
@@ -77,47 +74,47 @@ function FeaturedSlide({ p, index, total }) {
   );
 }
 
-/** Full-width photo banner that opens a product family. */
-function FamilyBanner({ fam, count, cats }) {
-  const photo = FAMILY_IMAGE[fam.key] ?? STOCK.labPipette;
+/** Full-width photo banner that opens a category. */
+function CategoryBanner({ c }) {
+  const n = c.products.length;
   return (
     <div
       data-reveal
-      className="relative isolate flex min-h-44 flex-col justify-end gap-3 overflow-hidden rounded-[calc(var(--r-card)+8px)] p-6 text-white shadow-md md:min-h-52 md:flex-row md:items-end md:justify-between md:p-8"
+      className="relative isolate flex min-h-44 flex-col justify-end gap-4 overflow-hidden rounded-[calc(var(--r-card)+8px)] p-6 text-white shadow-md md:min-h-52 md:flex-row md:items-end md:justify-between md:p-8"
     >
-      <Image src={photo.src} alt="" fill sizes="(min-width: 1280px) 1200px, 100vw" className="-z-20 object-cover" />
+      <Image
+        src={imageForText(c.name).src}
+        alt=""
+        fill
+        sizes="(min-width: 1280px) 1200px, 100vw"
+        className="-z-20 object-cover"
+      />
       <span
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--c-band)_96%,black)_0%,color-mix(in_oklab,var(--c-band)_80%,transparent)_50%,rgb(0_0_0/0.15)_100%)]"
       />
       <div className="flex max-w-2xl flex-col gap-2">
-        <span className="inline-flex size-11 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30">
-          {createElement(iconFor(fam.icon), { "aria-hidden": "true", className: "size-5", strokeWidth: 1.75 })}
-        </span>
-        <h2 className="text-h2 text-white">{fam.name}</h2>
-        {fam.text ? <p className="text-[0.9375rem] text-white/80">{fam.text}</p> : null}
+        <h2 id={`cat-${c.slug}`} className="text-h2 text-white">
+          {c.name}
+        </h2>
+        {c.intro ? <p className="text-[0.9375rem] text-white/80">{c.intro}</p> : null}
       </div>
       <div className="flex shrink-0 flex-wrap items-center gap-3">
         <span className="rounded-pill bg-white/15 px-3 py-1.5 text-sm font-semibold ring-1 ring-white/25">
-          {count} products · {cats} {cats === 1 ? "category" : "categories"}
+          {n} {n === 1 ? "product" : "products"}
         </span>
         <Link
-          href={`/products?family=${fam.slug}`}
-          scroll={false}
+          href={`/products/${c.slug}`}
           className="inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 text-sm font-bold text-primary shadow-md transition-transform hover:translate-x-0.5"
         >
-          See all <ArrowRight aria-hidden="true" className="size-4" />
+          View category <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
     </div>
   );
 }
 
-/**
- * Products hub default view (no filter, no search): a featured slider, then each family as a photo
- * banner followed by one carousel per category. Families alternate between tall photo cards and
- * compact row cards so the page does not repeat one pattern 87 times.
- */
+/** Products hub default view (no search): a slider of featured products, then every category in full. */
 export function ProductShowcase({ categories }) {
   const featured = categories
     .flatMap((c) => c.products.filter((p) => p.featured).map((p) => withCategory(p, c)))
@@ -128,17 +125,11 @@ export function ProductShowcase({ categories }) {
       {featured.length ? (
         <section aria-labelledby="featured-title">
           <Carousel
-            label="Most ordered products"
+            label="Popular products"
             heading={
-              <div className="flex flex-col gap-2">
-                <p className="text-eyebrow">
-                  <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-                  In stock all year
-                </p>
-                <h2 id="featured-title" className="text-h2">
-                  Most ordered this month.
-                </h2>
-              </div>
+              <h2 id="featured-title" className="text-h2">
+                Popular products.
+              </h2>
             }
             trackClassName="gap-6"
           >
@@ -149,57 +140,20 @@ export function ProductShowcase({ categories }) {
         </section>
       ) : null}
 
-      {FAMILIES.map((fam, fi) => {
-        const cats = categories.filter((c) => c.family === fam.key && c.products.length);
-        if (!cats.length) return null;
-        const count = cats.reduce((n, c) => n + c.products.length, 0);
-        const compact = fi % 2 === 1;
-        return (
-          <section key={fam.key} className="flex flex-col gap-10" aria-label={fam.name}>
-            <FamilyBanner fam={fam} count={count} cats={cats.length} />
-            {cats.map((c) => (
-              <div key={c.id} data-testid="hub-category">
-                <Carousel
-                  label={`${c.name} products`}
-                  heading={
-                    <div className="flex flex-col gap-1">
-                      <h3 id={`cat-${c.slug}`} className="flex flex-wrap items-center gap-2.5 text-h3">
-                        <PackageCheck aria-hidden="true" className="size-5 text-accent" strokeWidth={2} />
-                        {c.name}
-                        <span className="rounded-pill bg-[color-mix(in_oklab,var(--c-primary)_9%,transparent)] px-2.5 py-0.5 text-xs font-bold text-primary">
-                          {c.products.length}
-                        </span>
-                      </h3>
-                      {c.intro ? <p className="line-clamp-1 max-w-2xl text-sm text-muted">{c.intro}</p> : null}
-                    </div>
-                  }
-                  action={
-                    <Link
-                      href={`/products/${c.slug}`}
-                      className="mr-1 hidden text-sm font-bold text-primary hover:underline sm:inline"
-                    >
-                      View category
-                    </Link>
-                  }
-                >
-                  {c.products.map((p) => (
-                    <li
-                      key={p.id}
-                      className={compact ? "w-[20rem] shrink-0 snap-start" : "w-[17.5rem] shrink-0 snap-start"}
-                    >
-                      {compact ? (
-                        <ProductRowCard product={withCategory(p, c)} />
-                      ) : (
-                        <ProductCard product={withCategory(p, c)} />
-                      )}
-                    </li>
-                  ))}
-                </Carousel>
-              </div>
-            ))}
+      {categories
+        .filter((c) => c.products.length)
+        .map((c) => (
+          <section key={c.id} className="flex flex-col gap-8" aria-labelledby={`cat-${c.slug}`} data-testid="hub-category">
+            <CategoryBanner c={c} />
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {c.products.map((p) => (
+                <li key={p.id} data-reveal>
+                  <ProductCard product={withCategory(p, c)} />
+                </li>
+              ))}
+            </ul>
           </section>
-        );
-      })}
+        ))}
     </div>
   );
 }

@@ -71,7 +71,7 @@ export function ThemePreview({ tokens, mode = "light", className }) {
         <div className="grid grid-cols-3 gap-3 border-y border-line bg-bg px-5 py-4">
           {[
             ["2002", "Established"],
-            ["120+", "Products"],
+            ["9", "Products"],
             ["35", "People"],
           ].map(([v, l]) => (
             <div key={l} className="border-l border-accent pl-3">

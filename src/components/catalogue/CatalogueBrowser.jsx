@@ -2,14 +2,11 @@
 
 import { Search, X } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useMemo, useState } from "react";
 
 import Link from "@/components/ui/SmartLink";
-import { FAMILIES } from "@/lib/catalogue/families";
-import { cn } from "@/lib/utils";
 
-// The filtered grid (product cards, photos) loads only when a filter or search is active.
+// The filtered grid (product cards, photos) loads only when a search is active.
 const CatalogueResults = dynamic(() => import("./CatalogueResults"), {
   loading: () => <p className="text-sm text-muted">Loading products…</p>,
 });
@@ -24,67 +21,40 @@ function matches(p, q) {
 }
 
 /**
- * Products hub body (Phase 12 todo 17): family filter buttons, an instant filter box and every
- * category with its products. Works without JavaScript too (the server HTML lists everything).
- * Family filters are links (?family=slug), so they also work before hydration and can be shared.
- * @param {{ categories: object[], family?: string|null }} props
+ * Products hub body: a link per category, an instant search box and the showcase (children), which the
+ * search results replace while something is typed. Works without JavaScript too.
+ * @param {{ categories: object[], children: React.ReactNode }} props
  */
-export function CatalogueBrowser({ categories, family = null, children = null }) {
+export function CatalogueBrowser({ categories, children }) {
   const [query, setQuery] = useState("");
   const deferred = useDeferredValue(norm(query.trim()));
-  const familyKey = FAMILIES.find((f) => f.slug === family)?.key ?? null;
-
-  const counts = useMemo(() => {
-    const out = {};
-    for (const c of categories) out[c.family] = (out[c.family] ?? 0) + c.products.length;
-    return out;
-  }, [categories]);
-  const total = Object.values(counts).reduce((a, b) => a + b, 0);
 
   const shown = useMemo(
     () =>
       categories
-        .filter((c) => !familyKey || c.family === familyKey)
         .map((c) => ({ ...c, products: c.products.filter((p) => matches(p, deferred)) }))
         .filter((c) => c.products.length > 0),
-    [categories, familyKey, deferred],
+    [categories, deferred],
   );
   const hits = shown.reduce((n, c) => n + c.products.length, 0);
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <div role="group" aria-label="Product families" className="flex flex-wrap gap-2">
-          {[{ slug: null, key: null, name: "All products" }, ...FAMILIES].map((f) => {
-            const active = (f.slug ?? null) === (familyKey ? family : null);
-            const count = f.key ? (counts[f.key] ?? 0) : total;
-            return (
-              <Link
-                key={f.slug ?? "all"}
-                href={f.slug ? `/products?family=${f.slug}` : "/products"}
-                replace
-                scroll={false}
-                aria-current={active ? "true" : undefined}
-                className={cn(
-                  "inline-flex h-10 items-center gap-2 rounded-pill px-4 text-sm font-semibold transition-[background-color,box-shadow,color] duration-200",
-                  active
-                    ? "bg-primary text-primary-ink shadow-primary"
-                    : "bg-card text-ink shadow-[0_0_0_1px_var(--hairline),var(--sh-xs)] hover:text-primary hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--c-primary)_35%,transparent),var(--sh-sm)]",
-                )}
-              >
-                {f.name}
-                <span
-                  className={cn(
-                    "rounded-pill px-1.5 py-0.5 font-data text-[0.6875rem] leading-none",
-                    active ? "bg-[color-mix(in_oklab,var(--c-primary-ink)_18%,transparent)] text-primary-ink" : "bg-surface text-muted",
-                  )}
-                >
-                  {count}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+        <nav aria-label="Product categories" className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/products/${c.slug}`}
+              className="inline-flex h-10 items-center gap-2 rounded-pill bg-card px-4 text-sm font-semibold text-ink shadow-[0_0_0_1px_var(--hairline),var(--sh-xs)] transition-[box-shadow,color] duration-200 hover:text-primary hover:shadow-[0_0_0_1px_color-mix(in_oklab,var(--c-primary)_35%,transparent),var(--sh-sm)]"
+            >
+              {c.name}
+              <span className="rounded-pill bg-surface px-1.5 py-0.5 text-[0.6875rem] leading-none text-muted tabular-nums">
+                {c.products.length}
+              </span>
+            </Link>
+          ))}
+        </nav>
         <div className="relative max-w-xl">
           <Search
             aria-hidden="true"
@@ -116,21 +86,11 @@ export function CatalogueBrowser({ categories, family = null, children = null })
         </p>
       </div>
 
-      {!deferred && !familyKey && children ? (
+      {!deferred ? (
         children
       ) : (
         <CatalogueResults shown={shown} query={query} />
       )}
     </div>
-  );
-}
-
-/** Reads ?family= from the URL (client side, so the page itself stays static). */
-export function CatalogueBrowserWithUrl({ categories, children = null }) {
-  const family = useSearchParams().get("family");
-  return (
-    <CatalogueBrowser categories={categories} family={family}>
-      {children}
-    </CatalogueBrowser>
   );
 }

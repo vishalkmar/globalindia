@@ -17,7 +17,7 @@ async function Content() {
     <>
       <PageHeader
         title="Categories"
-        description="Product categories grouped by family. Drag to change the order they appear in on the website."
+        description="Product categories. Drag to change the order they appear in on the website."
         actions={
           can(user, "create", "categories") ? (
             <Button href="/admin/categories/new" size="sm">

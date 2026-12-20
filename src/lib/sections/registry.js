@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { FAMILIES, FAMILY_KEYS } from "../catalogue/families.js";
 import { safeHref } from "../settings/schemas.js";
 import { ICON_KEYS, ICON_OPTIONS } from "./icons.js";
 import { COMPANY_SECTIONS } from "./registry-company.js";
@@ -62,23 +61,23 @@ export const SECTIONS = {
     }),
     defaults: {
       eyebrow: "Chemical raw materials · Delhi · Since 2002",
-      title: "Raw materials for food, cosmetics and cleaning products, supplied without the run-around.",
+      title: "Raw materials for soap, detergent and cosmetics, supplied without the run-around.",
       subtitle:
-        "Global India stocks more than 120 chemicals, from Light Liquid Paraffin and Propylene Glycol to SLES, Xanthan Gum and soap bases. We pack in 25 kg and 50 kg bags, 50 L cans and 200 L drums, and dispatch across India within about a week.",
+        "Global India stocks SLES 70%, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles and soap base. We pack for small and mid-size plants and dispatch across India within about a week.",
       primaryCta: { text: "Request a quote", href: "/contact#quote" },
       secondaryCta: { text: "See all products", href: "/products" },
       trustFacts: [
         { value: "2002", label: "Supplying since" },
-        { value: "120+", label: "Products in stock" },
+        { value: "7 days", label: "Usual dispatch" },
         { value: "50 kg", label: "Minimum order, most items" },
       ],
       imageId: null,
       highlights: [
-        { name: "Light Liquid Paraffin", detail: "IP / cosmetic · 50 L, 210 L" },
-        { name: "Propylene Glycol 99%", detail: "IP / USP · 200 L drums" },
-        { name: "SLES 70%", detail: "Detergent grade · 50 kg, 220 kg" },
-        { name: "Food Grade Xanthan Gum", detail: "FCC / USP · 25 kg bags" },
-        { name: "Refined Glycerine 99.5%", detail: "USP / CP · 50 kg, 250 kg" },
+        { name: "SLES 70%", detail: "Surfactant" },
+        { name: "LABSA", detail: "Surfactant" },
+        { name: "Refined Glycerine", detail: "IP / BP / USP / CP grade" },
+        { name: "Stearic Acid", detail: "Oleochemical" },
+        { name: "Soap Noodles 80:20", detail: "Oleochemical" },
       ],
     },
     fields: [
@@ -137,7 +136,7 @@ export const SECTIONS = {
         {
           icon: "boxes",
           title: "One supplier, many raw materials",
-          text: "Buy your surfactants, glycols, paraffins and food additives from one desk. Fewer vendors, one invoice, one person to call.",
+          text: "Buy your surfactants, glycerine, fatty acids and soap noodles from one desk. Fewer vendors, one invoice, one person to call.",
         },
         {
           icon: "package-check",
@@ -205,46 +204,24 @@ export const SECTIONS = {
   },
 
   productFamilies: {
-    label: "Product families",
-    description: "Six family cards with live product counts from the catalogue.",
+    label: "Product categories",
+    description: "One card per published category, with its products, straight from the catalogue.",
     schema: z.strictObject({
       ...heading,
       showCounts: z.boolean(),
-      items: z
-        .array(
-          z.strictObject({ family: z.enum(FAMILY_KEYS), title: req(70, "Enter a title."), text: t(220) }),
-        )
-        .min(1)
-        .max(6),
+      // Older saved sections still carry typed cards; they are accepted and dropped.
+      items: z.any().optional().transform(() => undefined),
     }),
     defaults: {
       eyebrow: "What we supply",
-      title: "Six families of raw materials, one order desk.",
+      title: "Surfactants and oleochemicals from one order desk.",
       intro:
-        "Most buyers come to us for two or three of these. Pick a family to see the grades, pack sizes and minimum quantities.",
+        "Pick a category to see the grades, pack sizes and minimum quantities.",
       showCounts: true,
-      items: FAMILIES.map((f) => ({ family: f.key, title: f.name, text: f.text })),
     },
     fields: [
       ...headingFields,
       { name: "showCounts", label: "Show the number of products on each card", type: "checkbox" },
-      {
-        name: "items",
-        label: "Family cards",
-        type: "repeater",
-        itemLabel: "card",
-        max: 6,
-        fields: [
-          {
-            name: "family",
-            label: "Family",
-            type: "select",
-            options: FAMILIES.map((f) => ({ value: f.key, label: f.name })),
-          },
-          { name: "title", label: "Card title" },
-          { name: "text", label: "Card text", type: "textarea", rows: 2 },
-        ],
-      },
     ],
   },
 
@@ -283,52 +260,28 @@ export const SECTIONS = {
       intro: "From one-person soap units to large detergent plants. These are the trades we supply most.",
       items: [
         {
-          icon: "utensils",
-          title: "Food & Beverage",
-          text: "Xanthan gum, malic acid, citric acid, sodium citrate, MSG, maltodextrin, sorbitol and preservatives.",
-          href: "/industries/food-beverage",
-        },
-        {
           icon: "droplet",
           title: "Cosmetics & Personal Care",
-          text: "Light liquid paraffin, glycerine, CAPB, shampoo bases, soap bases and silicone oils.",
+          text: "Refined glycerine, CAPB, SLES, stearic acid and lauric acid.",
           href: "/industries/cosmetics-personal-care",
         },
         {
           icon: "pill",
           title: "Pharmaceuticals",
-          text: "IP and USP grades of paraffin, glycerine, propylene glycol and sorbitol.",
+          text: "Refined glycerine in IP, BP and USP grade.",
           href: "/industries/pharmaceuticals",
         },
         {
           icon: "washing-machine",
           title: "Detergents & Home Care",
-          text: "SLES, LABSA, AOS, SLS, acid thickeners, foam boosters and phenyl concentrates.",
+          text: "SLES 70%, LABSA and CAPB for powders, liquids and bars.",
           href: "/industries/detergents-home-care",
         },
         {
           icon: "sparkles",
           title: "Soap Making",
-          text: "Natural, goat milk and shea butter soap bases, soap noodles, stearic and lauric acids.",
+          text: "Transparent soap base, soap noodles 80:20, stearic and lauric acid, glycerine.",
           href: "/industries/soap-making",
-        },
-        {
-          icon: "factory",
-          title: "Textile & Industrial",
-          text: "Caustic soda, soda ash, sodium silicate, guar gum, pine oil and solvents.",
-          href: "/industries/textile-industrial",
-        },
-        {
-          icon: "car",
-          title: "Automotive Care",
-          text: "Tyre polish, dashboard polish, car shampoo and silicone emulsions.",
-          href: "/industries/automotive-care",
-        },
-        {
-          icon: "flask",
-          title: "Laboratories",
-          text: "Lauric and myristic acids, denatured ethanol, hydrogen peroxide and reagent-grade surfactants.",
-          href: "/industries/laboratories",
         },
       ],
     },
@@ -416,7 +369,7 @@ export const SECTIONS = {
     defaults: {
       items: [
         { source: "years", value: 24, suffix: "", label: "Years in the trade" },
-        { source: "products", value: 120, suffix: "+", label: "Products in stock" },
+        { source: "products", value: 9, suffix: "", label: "Products in stock" },
         { source: "team", value: 35, suffix: "", label: "People on our team" },
         { source: "manual", value: 25, suffix: "+", label: "States we dispatch to" },
       ],

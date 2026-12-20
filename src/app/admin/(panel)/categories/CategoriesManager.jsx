@@ -2,18 +2,17 @@
 
 import { Pencil } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { StatusBadge } from "@/components/admin/catalogue/StatusBadge";
 import { SortableList } from "@/components/admin/SortableList";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Feedback";
 import { Alert, Skeleton } from "@/components/ui/Static";
-import { FAMILIES } from "@/lib/catalogue/families";
 import { adminJson } from "@/lib/client/adminFetch";
 
-/** One family's categories; the new order is saved with one click after dragging. */
-function FamilyGroup({ family, rows, canEdit, onSaved }) {
+/** The categories; the new order is saved with one click after dragging. */
+function CategoryList({ rows, canEdit, onSaved }) {
   const toast = useToast();
   const [order, setOrder] = useState(rows);
   const [saving, setSaving] = useState(false);
@@ -27,18 +26,18 @@ function FamilyGroup({ family, rows, canEdit, onSaved }) {
     });
     setSaving(false);
     if (!res.ok) return toast.error(res.data?.error ?? "Could not save the order.");
-    toast.success(`Order saved for ${family.name}.`);
+    toast.success("Order saved.");
     onSaved();
   }
 
   return (
     <section
-      aria-labelledby={`fam-${family.key}`}
+      aria-labelledby="category-list"
       className="flex flex-col gap-3 surface-card p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id={`fam-${family.key}`} className="font-display text-lg text-primary">
-          {family.name} <span className="font-sans text-sm text-muted">({rows.length})</span>
+        <h2 id="category-list" className="font-display text-lg text-primary">
+          All categories <span className="font-sans text-sm text-muted">({rows.length})</span>
         </h2>
         {changed ? (
           <div className="flex gap-2">
@@ -77,13 +76,13 @@ function FamilyGroup({ family, rows, canEdit, onSaved }) {
           )}
         />
       ) : (
-        <p className="text-sm text-muted">No categories in this family yet.</p>
+        <p className="text-sm text-muted">No categories yet.</p>
       )}
     </section>
   );
 }
 
-/** Categories list (Phase 12 todo 03): grouped by family, drag to reorder, counts and status. */
+/** Categories list (Phase 12 todo 03): drag to reorder, counts and status. */
 export function CategoriesManager({ canEdit }) {
   const [state, setState] = useState({ rows: null, error: "" });
   const [reload, setReload] = useState(0);
@@ -103,25 +102,14 @@ export function CategoriesManager({ canEdit }) {
     };
   }, [reload]);
 
-  const byFamily = useMemo(
-    () =>
-      Object.fromEntries(FAMILIES.map((f) => [f.key, (state.rows ?? []).filter((r) => r.family === f.key)])),
-    [state.rows],
-  );
-
   if (state.error) return <Alert tone="error">{state.error}</Alert>;
   if (!state.rows) return <Skeleton className="h-96" />;
   return (
-    <div className="flex flex-col gap-5">
-      {FAMILIES.map((f) => (
-        <FamilyGroup
-          key={`${f.key}-${reload}`}
-          family={f}
-          rows={byFamily[f.key]}
-          canEdit={canEdit}
-          onSaved={() => setReload((n) => n + 1)}
-        />
-      ))}
-    </div>
+    <CategoryList
+      key={reload}
+      rows={state.rows}
+      canEdit={canEdit}
+      onSaved={() => setReload((n) => n + 1)}
+    />
   );
 }

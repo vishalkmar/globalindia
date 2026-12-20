@@ -13,7 +13,7 @@ async function Content() {
   const user = await requirePermissionPage("read", "products", "/admin/products");
   const categories = await db.productCategory.findMany({
     where: { deletedAt: null },
-    orderBy: [{ family: "asc" }, { order: "asc" }],
+    orderBy: [{ order: "asc" }, { name: "asc" }],
     select: { id: true, name: true },
   });
   return (

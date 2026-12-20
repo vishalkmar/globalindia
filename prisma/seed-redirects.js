@@ -18,26 +18,47 @@ export const PAGE_MAP = {
 export const CATEGORY_MAP = {
   "/chemical-powder.html": "/products",
   "/chemical-liquid.html": "/products",
-  "/industrial-chemical.html": "industrial-chemicals",
-  "/alcohol-solvents.html": "glycols-solvents",
-  "/detergent-raw-material.html": "detergent-raw-material",
-  "/light-liquid-paraffin.html": "light-liquid-paraffin",
-  "/cosmetic-raw-material.html": "cosmetic-bases",
-  "/paraffin-oil.html": "heavy-paraffin-white-oils",
-  "/refined-glycerine.html": "refined-glycerine",
-  "/food-additive.html": "food-additive",
-  "/surfactants-cleansing-agents.html": "anionic-surfactants",
-  "/hand-wash.html": "hand-wash-dishwash",
-  "/liquid-detergent.html": "liquid-detergent",
-  "/tyre-polish.html": "auto-care",
-  "/automotive-cleaners.html": "auto-care",
-  "/silicon-oil.html": "silicone-oils",
-  "/toilet-cleaner.html": "toilet-cleaner-phenyl",
-  "/white-phenyl.html": "toilet-cleaner-phenyl",
-  "/laboratory-chemicals.html": "industrial-chemicals",
+  "/industrial-chemical.html": "/products",
+  "/alcohol-solvents.html": "/products",
+  "/detergent-raw-material.html": "surfactants",
+  "/light-liquid-paraffin.html": "/products",
+  "/cosmetic-raw-material.html": "oleochemicals",
+  "/paraffin-oil.html": "/products",
+  "/refined-glycerine.html": "oleochemicals",
+  "/food-additive.html": "/products",
+  "/surfactants-cleansing-agents.html": "surfactants",
+  "/hand-wash.html": "/products",
+  "/liquid-detergent.html": "/products",
+  "/tyre-polish.html": "/products",
+  "/automotive-cleaners.html": "/products",
+  "/silicon-oil.html": "/products",
+  "/toilet-cleaner.html": "/products",
+  "/white-phenyl.html": "/products",
+  "/laboratory-chemicals.html": "/products",
 };
 
-// old numeric id -> new product slug (the category is looked up from the catalogue)
+/** Products of the first catalogue that live on under a new slug; every other one goes to /products. */
+export const RENAMED = {
+  "sles-70": "sles-70",
+  "labsa-96": "labsa",
+  "labsa-90": "labsa",
+  "melt-and-pour-soap-base": "transparent-soap-base",
+  "refined-glycerine-99-5-usp": "refined-glycerine",
+  "refined-glycerine-99": "refined-glycerine",
+  "refined-glycerine-98-5": "refined-glycerine",
+  "pharmaceutical-glycerine-ip": "refined-glycerine",
+  "triple-pressed-stearic-acid": "stearic-acid",
+  "soap-noodles-80-20": "soap-noodles-80-20",
+  "lauric-acid-99": "lauric-acid",
+  "industrial-lauric-acid": "lauric-acid",
+  "cocamidopropyl-betaine": "capb",
+};
+
+const PATHS = new Map(PRODUCTS.map((p) => [p.s, `/products/${p.c}/${p.s}`]));
+/** Today's address for a product slug of the first catalogue. */
+export const newProductPath = (oldSlug) => PATHS.get(RENAMED[oldSlug]) ?? "/products";
+
+// old numeric id -> product slug in the first catalogue (see RENAMED for where it lives now)
 export const PRODUCT_MAP = {
   13185510: "alphox-500",
   13185511: "ammonium-bicarbonate",
@@ -167,7 +188,6 @@ export const PRODUCT_MAP = {
 /** All redirects as [fromPath, toPath]. Throws if an old URL has no target or a target does not exist. */
 export function buildOldSiteRedirects(listFile = new URL("./data/old-site-urls.txt", import.meta.url)) {
   const categories = new Set(CATEGORIES.map((c) => c[0]));
-  const productPath = new Map(PRODUCTS.map((p) => [p.s, `/products/${p.c}/${p.s}`]));
   const paths = readFileSync(listFile, "utf8")
     .split(/\r?\n/)
     .map((l) => l.trim())
@@ -185,8 +205,7 @@ export function buildOldSiteRedirects(listFile = new URL("./data/old-site-urls.t
       const id = from.match(/-(\d{7,9})\.html$/)?.[1];
       const slug = id && PRODUCT_MAP[id];
       if (!slug) throw new Error(`No redirect target for ${from}`);
-      to = productPath.get(slug);
-      if (!to) throw new Error(`Redirect target product "${slug}" does not exist (${from})`);
+      to = newProductPath(slug);
     }
     out.push([from, to]);
   }
