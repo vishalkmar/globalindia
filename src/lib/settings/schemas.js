@@ -316,7 +316,7 @@ export const SETTING_DEFAULTS = {
   },
   footer: {
     aboutText:
-      "Chemical raw materials from Burari Road, Delhi, since 2002. Surfactants, glycerine, fatty acids and soap noodles in practical pack sizes, with the paperwork your buyers ask for.",
+      "Chemical raw materials from Burari Road, Delhi, since 2002. Surfactants, glycerine, fatty acids, soap noodles and mineral oils in practical pack sizes, with the paperwork your buyers ask for.",
     showNewsletter: true,
     newsletterText: "A short note when prices move or new stock arrives. No more than twice a month.",
     bottomText: "Global India. All rights reserved.",
@@ -328,7 +328,7 @@ export const SETTING_DEFAULTS = {
     titleTemplate: "%s | Global India, Delhi",
     defaultTitle: "Chemical Raw Material Supplier in Delhi | Global India",
     defaultDescription:
-      "Global India supplies SLES, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles and soap base from Delhi since 2002.",
+      "Global India supplies SLES, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles, soap base, liquid paraffin and petroleum jelly from Delhi since 2002.",
     ogImageId: null,
     faviconId: null,
     googleVerification: "",

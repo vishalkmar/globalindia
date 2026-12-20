@@ -101,6 +101,17 @@ export const MENU_DEFAULTS = {
         { label: "Crude Glycerine", href: "/products/oleochemicals/crude-glycerine" },
       ],
     },
+    {
+      label: "Mineral Oil & Petroleum Jelly",
+      href: "/products/mineral-oil-petroleum-jelly",
+      children: [
+        { label: "Light Liquid Paraffin", href: "/products/mineral-oil-petroleum-jelly/light-liquid-paraffin" },
+        { label: "N70 Mineral Oil", href: "/products/mineral-oil-petroleum-jelly/n70-mineral-oil" },
+        { label: "White Petroleum Jelly", href: "/products/mineral-oil-petroleum-jelly/white-petroleum-jelly" },
+        { label: "N150 Mineral Oil", href: "/products/mineral-oil-petroleum-jelly/n150-mineral-oil" },
+        { label: "Heavy Liquid Paraffin (HLP)", href: "/products/mineral-oil-petroleum-jelly/heavy-liquid-paraffin" },
+      ],
+    },
   ],
   FOOTER_QUICK: [
     { label: "About us", href: "/about" },
@@ -117,6 +128,7 @@ export const MENU_DEFAULTS = {
   FOOTER_PRODUCTS: [
     { label: "Surfactants", href: "/products/surfactants" },
     { label: "Oleochemicals", href: "/products/oleochemicals" },
+    { label: "Mineral Oil & Petroleum Jelly", href: "/products/mineral-oil-petroleum-jelly" },
     { label: "All products", href: "/products" },
   ],
   FOOTER_LEGAL: [

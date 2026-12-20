@@ -1,5 +1,5 @@
 /**
- * Product catalogue seed: the owner's two categories and nine products (Dec 2026). Creates what is
+ * Product catalogue seed: the owner's three categories and fourteen products (Dec 2026). Creates what is
  * missing, never overwrites admin edits. prisma/replace-catalogue.js moved the first catalogue out.
  */
 
@@ -21,6 +21,12 @@ export const CATEGORIES = [
     "Oleochemicals",
     "INDUSTRIAL_LAB",
     "Glycerine, fatty acids, soap noodles and CAPB, made from natural oils and fats, for soap, cosmetic and pharma makers.",
+  ],
+  [
+    "mineral-oil-petroleum-jelly",
+    "Mineral Oil & Petroleum Jelly",
+    "INDUSTRIAL_LAB",
+    "Light and heavy liquid paraffin, N70 and N150 mineral oil and white petroleum jelly for cosmetic, pharma and industrial makers.",
   ],
 ];
 
@@ -149,9 +155,74 @@ export const PRODUCTS = [
     sum: "Unrefined glycerine for refiners and industrial uses where pharma purity is not needed. Purity, packs and minimum order on request.",
     apps: ["Glycerine refining", "Industrial use"],
   },
+  {
+    c: "mineral-oil-petroleum-jelly",
+    n: "Light Liquid Paraffin",
+    s: "light-liquid-paraffin",
+    cas: "8012-95-1",
+    g: "IP / BP / commercial",
+    f: "Clear, odourless oil",
+    pk: ["50 L can", "210 L drum"],
+    moq: "50 L",
+    life: "36 months",
+    feat: true,
+    sum: "Highly refined mineral oil in IP, BP and commercial grade, for pharma, personal care and industry.",
+    apps: ["Baby oil", "Hair oil", "Creams and lotions", "Pharma laxatives"],
+    specs: [
+      ["Appearance", "Clear, colourless, odourless oily liquid", "Visual"],
+      ["Kinematic viscosity at 40 °C", "Grade dependent", "ASTM D445"],
+    ],
+  },
+  {
+    c: "mineral-oil-petroleum-jelly",
+    n: "N70 Mineral Oil",
+    s: "n70-mineral-oil",
+    f: "Clear oil",
+    sum: "Low viscosity neutral mineral oil, the lighter of our two N grades. Packs and minimum order on request.",
+    apps: ["Light lubricants", "Process oil", "Industrial blends"],
+  },
+  {
+    c: "mineral-oil-petroleum-jelly",
+    n: "White Petroleum Jelly",
+    s: "white-petroleum-jelly",
+    cas: "8009-03-8",
+    f: "White semi-solid",
+    sum: "Soft white petroleum jelly that seals in moisture. Grade, packs and minimum order on request.",
+    apps: ["Skin creams", "Lip care", "Ointment bases", "Protective coating"],
+  },
+  {
+    c: "mineral-oil-petroleum-jelly",
+    n: "N150 Mineral Oil",
+    s: "n150-mineral-oil",
+    f: "Clear oil",
+    sum: "Medium viscosity neutral mineral oil, thicker than N70. Packs and minimum order on request.",
+    apps: ["Lubricants", "Process oil", "Industrial blends"],
+  },
+  {
+    c: "mineral-oil-petroleum-jelly",
+    n: "Heavy Liquid Paraffin (HLP)",
+    s: "heavy-liquid-paraffin",
+    cas: "8012-95-1",
+    g: "IP / BP / commercial",
+    f: "Clear viscous oil",
+    pk: ["50 L can", "210 L drum"],
+    moq: "50 L",
+    sum: "Higher viscosity liquid paraffin in IP, BP and commercial grade, for ointments, laxatives and industry.",
+    apps: ["Ointments", "Laxatives", "Veterinary products"],
+  },
 ];
 
 export const HERO_FAQS = {
+  "light-liquid-paraffin": [
+    {
+      q: "What is the difference between light and heavy liquid paraffin?",
+      a: "Viscosity. Light liquid paraffin flows easily and suits hair oils and lotions; heavy liquid paraffin is thicker and suits ointments and laxatives.",
+    },
+    {
+      q: "Which viscosity should I order?",
+      a: "Tell us the product you make. Hair and baby oils usually use a low viscosity grade; creams and ointments a higher one.",
+    },
+  ],
   "sles-70": [
     {
       q: "How do I dilute SLES 70% without lumps?",

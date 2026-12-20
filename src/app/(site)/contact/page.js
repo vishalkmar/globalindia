@@ -2,10 +2,9 @@ import "./contact.css";
 
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, ReceiptText, Truck, Zap } from "lucide-react";
 import Image from "next/image";
-import { Suspense } from "react";
 
-import { LazyWhatsAppForm } from "@/components/enquiry/LazyWhatsAppForm";
 import { MapEmbed } from "@/components/enquiry/MapEmbed";
+import { WhatsAppForm } from "@/components/enquiry/WhatsAppForm";
 import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 import { getCatalogue } from "@/lib/catalogue/data";
@@ -112,12 +111,9 @@ export default async function ContactPage() {
 
       <section className="gi-contact-enquiry" aria-label="Contact form and details">
         <div className="gi-contact-enquiry-grid">
-          {/* Height reserved for the lazily loaded form so nothing below jumps (CLS, Phase 31 todo 16). */}
           <div id="quote" className="gi-contact-form-wrap">
             <h2 className="sr-only">Contact form</h2>
-            <Suspense fallback={<p className="text-muted">Loading the form…</p>}>
-              <LazyWhatsAppForm products={products} number={business.whatsapp} phone={phone} />
-            </Suspense>
+            <WhatsAppForm products={products} number={business.whatsapp} phone={phone} />
           </div>
           <aside className="gi-contact-details" aria-label="Contact details">
             {business.phones.length ? (

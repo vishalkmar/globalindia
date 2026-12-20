@@ -32,4 +32,20 @@ export const CATEGORY_GUIDES = {
       },
     ],
   },
+  "mineral-oil-petroleum-jelly": {
+    guide: [
+      "<h2>Pick the grade by end use</h2>",
+      "<p>For anything that touches skin or is swallowed (baby oil, creams, laxatives) ask for <strong>IP or BP grade</strong> liquid paraffin. Commercial grade is for industrial use.</p>",
+      "<h2>Viscosity matters more than the name</h2>",
+      "<p>“Light” and “heavy” are loose terms. Tell us the viscosity your formula uses (in cSt at 40 °C) or send a sample of your current oil. N70 is a thinner oil than N150.</p>",
+      "<h2>Storage</h2>",
+      "<p>Keep drums closed, upright and out of direct sun. These oils are stable; water or dust from an open drum is the usual problem.</p>",
+    ].join(""),
+    faqs: [
+      {
+        q: "Is light liquid paraffin the same as mineral oil?",
+        a: "Yes, it is a highly refined mineral oil. IP and BP grade meet the pharmacopoeia limits for purity, which matters for pharma and baby care products.",
+      },
+    ],
+  },
 };

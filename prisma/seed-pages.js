@@ -18,7 +18,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "About Global India | Chemical Raw Material Supplier, Burari Road, Delhi",
       description:
-        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. A team of 35, surfactants and oleochemicals in stock, dispatch across India.",
+        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. A team of 35, surfactants, oleochemicals and mineral oils in stock, dispatch across India.",
       noindex: false,
     },
     sections: [
@@ -30,10 +30,10 @@ export const COMPANY_PAGES = [
       }),
       s("richText", {
         eyebrow: "Our story",
-        title: "From a handful of detergent raw materials to surfactants and oleochemicals.",
+        title: "From a handful of detergent raw materials to surfactants, oleochemicals and mineral oils.",
         body: [
           "<p>Akash Rathod started Global India in 2002 on Burari Road in North Delhi, supplying a handful of detergent raw materials to small soap and washing-powder makers in the area.</p>",
-          "<p>Customers kept asking for the next thing they needed, and the range grew one request at a time. Today we focus on two groups of materials: surfactants (SLES 70%, LABSA and transparent soap base) and oleochemicals (refined and crude glycerine, stearic acid, lauric acid, soap noodles and CAPB).</p>",
+          "<p>Customers kept asking for the next thing they needed, and the range grew one request at a time. Today we focus on three groups of materials: surfactants (SLES 70%, LABSA and transparent soap base), oleochemicals (refined and crude glycerine, stearic acid, lauric acid, soap noodles and CAPB) and mineral oils (light and heavy liquid paraffin, N70, N150 and white petroleum jelly).</p>",
           "<p>Today a team of 35 handles sourcing, storage, packing and dispatch. We still serve the one-person soap unit that buys 50 kg at a time, and we now also supply larger plants that order by the drum and the truckload.</p>",
         ].join(""),
         aside: "Most of our customers found us for one product and stayed for ten.",
@@ -73,7 +73,7 @@ export const COMPANY_PAGES = [
         eyebrow: "Company profile",
         title: "Key facts.",
         useBusiness: true,
-        rows: [{ label: "Product categories", value: "Surfactants and oleochemicals" }],
+        rows: [{ label: "Product categories", value: "Surfactants, oleochemicals and mineral oils" }],
         note: "Details as registered. Ask us for any document you need for vendor registration.",
       }),
       s("visionMission"),
@@ -135,7 +135,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "Why Buy From Global India | Raw Material Supplier in Delhi",
       description:
-        "One supplier for surfactants and oleochemicals, practical pack sizes, COA and SDS with the batch, and written quotes held for the agreed period.",
+        "One supplier for surfactants, oleochemicals and mineral oils, practical pack sizes, COA and SDS with the batch, and written quotes held for the agreed period.",
       noindex: false,
     },
     sections: [
@@ -175,7 +175,7 @@ export const COMPANY_PAGES = [
           {
             icon: "boxes",
             title: "One supplier, many materials",
-            text: "Surfactants, glycerine, fatty acids and soap noodles from one desk and one invoice.",
+            text: "Surfactants, glycerine, fatty acids, soap noodles and mineral oils from one desk and one invoice.",
           },
           {
             icon: "package-check",
@@ -420,7 +420,7 @@ export const COMPANY_PAGES = [
         eyebrow: "Delhi",
         title: "Chemical raw materials from Burari Road, Delhi.",
         intro:
-          "Global India has supplied manufacturers in Delhi since 2002 from our premises at 419, Khasra No-300, Burari Road. One order desk for surfactants and oleochemicals.",
+          "Global India has supplied manufacturers in Delhi since 2002 from our premises at 419, Khasra No-300, Burari Road. One order desk for surfactants, oleochemicals and mineral oils.",
       }),
       s("richText", {
         eyebrow: "Why buyers in Delhi use us",
@@ -432,7 +432,7 @@ export const COMPANY_PAGES = [
         ].join(""),
         aside: "Visiting? Call first and we will have the sample or order ready.",
       }),
-      s("productFamilies", { eyebrow: "What we supply in Delhi", title: "Surfactants and oleochemicals from one order desk." }),
+      s("productFamilies", { eyebrow: "What we supply in Delhi", title: "Surfactants, oleochemicals and mineral oils from one order desk." }),
       s("ctaBand", {
         eyebrow: "Delhi enquiries",
         title: "Tell us the product, grade and quantity. We reply with a written quote.",
@@ -468,7 +468,7 @@ export const COMPANY_PAGES = [
           "<p>Industries we supply include food and beverage, cosmetics and personal care, pharmaceuticals, detergents and home care, soap making, textiles and automotive care.</p>",
         ].join(""),
       }),
-      s("productFamilies", { eyebrow: "Supplied across NCR", title: "Surfactants and oleochemicals from one order desk." }),
+      s("productFamilies", { eyebrow: "Supplied across NCR", title: "Surfactants, oleochemicals and mineral oils from one order desk." }),
       s("ctaBand", {
         eyebrow: "NCR enquiries",
         title: "Planning a first order or a monthly supply? Ask for a quote.",

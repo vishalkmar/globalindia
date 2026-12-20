@@ -8,9 +8,9 @@ export const INDUSTRIES = [
     slug: "cosmetics-personal-care",
     name: "Cosmetics & Personal Care",
     icon: "droplet",
-    summary: "Refined glycerine, CAPB, SLES, stearic acid and lauric acid.",
+    summary: "Light liquid paraffin, petroleum jelly, glycerine, CAPB, SLES and stearic acid.",
     intro:
-      "Cosmetic and personal care brands, large and small, buy their glycerine, fatty acids and surfactants from us for creams, shampoos, face washes and private-label products.",
+      "Cosmetic and personal care brands, large and small, buy their liquid paraffin, glycerine, fatty acids and surfactants from us for creams, shampoos, face washes and private-label products.",
     needs: [
       {
         title: "Skin-safe grades",
@@ -35,6 +35,8 @@ export const INDUSTRIES = [
       "sles-70",
       "stearic-acid",
       "lauric-acid",
+      "light-liquid-paraffin",
+      "white-petroleum-jelly",
     ],
     faqs: [
       {
@@ -47,9 +49,9 @@ export const INDUSTRIES = [
     slug: "pharmaceuticals",
     name: "Pharmaceuticals",
     icon: "pill",
-    summary: "Refined glycerine in IP, BP and USP grade.",
+    summary: "Refined glycerine (IP, BP, USP) and liquid paraffin (IP, BP).",
     intro:
-      "Pharmaceutical and nutraceutical units buy pharmacopoeia grade glycerine from us for syrups, ointments and oral liquids. We supply the grade, the batch COA and clean, sealed packs.",
+      "Pharmaceutical and nutraceutical units buy pharmacopoeia grade glycerine and liquid paraffin from us for syrups, ointments and oral liquids. We supply the grade, the batch COA and clean, sealed packs.",
     needs: [
       {
         title: "Pharmacopoeia grades",
@@ -70,6 +72,8 @@ export const INDUSTRIES = [
     ],
     products: [
       "refined-glycerine",
+      "light-liquid-paraffin",
+      "heavy-liquid-paraffin",
     ],
     faqs: [
       {

@@ -13,7 +13,7 @@ import { STOCK } from "@/lib/stockImages";
 export const metadata = {
   title: "Products: Chemical Raw Materials in Delhi",
   description:
-    "SLES, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles and soap base. Grades, CAS numbers and pack sizes, with COA and SDS on request.",
+    "SLES, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles, liquid paraffin and petroleum jelly. Grades, CAS numbers and pack sizes, with COA and SDS on request.",
   alternates: { canonical: "/products" },
 };
 

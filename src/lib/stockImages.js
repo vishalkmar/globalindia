@@ -35,6 +35,7 @@ export const STOCK = {
 };
 
 const KEYWORDS = [
+  [/mineral|petroleum/i, STOCK.tanks],
   [/food|beverage|flavou?r|bakery/i, STOCK.food],
   [/cosmetic|personal|skin|hair/i, STOCK.cosmetics],
   [/pharma|medic|drug/i, STOCK.pharma],
@@ -56,6 +57,11 @@ const pic = (src, alt) => ({ src, alt });
 
 /** Default photo by product name (first match wins); an uploaded photo always replaces it. */
 const PRODUCT_PHOTOS = [
+  [/light liquid paraffin/i, pic("/images/insights/paraffin.webp", "Drum of light liquid paraffin")],
+  [/petroleum jelly/i, pic("/images/industries/cosmetics.webp", "Soft white cream")],
+  [/paraffin/i, STOCK.warehousePallets],
+  [/n70/i, STOCK.tanks],
+  [/n150/i, STOCK.plantPipes],
   [/crude/i, STOCK.ibcStore],
   [/glycerin/i, STOCK.labGlass],
   [/noodle/i, pic("/images/industries/soap.webp", "Soap bars with foam")],

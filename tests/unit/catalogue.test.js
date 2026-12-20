@@ -58,9 +58,9 @@ function productBody(over = {}) {
 }
 
 describe("seed catalogue", () => {
-  it("the owner's two categories and nine products, all valid with a correct CAS check digit", () => {
-    expect(CATEGORIES.map((c) => c[0])).toEqual(["surfactants", "oleochemicals"]);
-    expect(PRODUCTS).toHaveLength(9);
+  it("the owner's three categories and fourteen products, all valid with a correct CAS check digit", () => {
+    expect(CATEGORIES.map((c) => c[0])).toEqual(["surfactants", "oleochemicals", "mineral-oil-petroleum-jelly"]);
+    expect(PRODUCTS).toHaveLength(14);
     for (const p of PRODUCTS) if (p.cas) expect(isValidCas(p.cas), `${p.n} ${p.cas}`).toBe(true);
     expect(new Set(PRODUCTS.map((p) => p.s)).size).toBe(PRODUCTS.length);
     for (const [slug] of CATEGORIES)

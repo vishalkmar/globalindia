@@ -63,7 +63,7 @@ export const SECTIONS = {
       eyebrow: "Chemical raw materials · Delhi · Since 2002",
       title: "Raw materials for soap, detergent and cosmetics, supplied without the run-around.",
       subtitle:
-        "Global India stocks SLES 70%, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles and soap base. We pack for small and mid-size plants and dispatch across India within about a week.",
+        "Global India stocks SLES 70%, LABSA, CAPB, refined glycerine, stearic and lauric acid, soap noodles, soap base, liquid paraffin and petroleum jelly. We pack for small and mid-size plants and dispatch across India within about a week.",
       primaryCta: { text: "Request a quote", href: "/contact#quote" },
       secondaryCta: { text: "See all products", href: "/products" },
       trustFacts: [
@@ -76,7 +76,7 @@ export const SECTIONS = {
         { name: "SLES 70%", detail: "Surfactant" },
         { name: "LABSA", detail: "Surfactant" },
         { name: "Refined Glycerine", detail: "IP / BP / USP / CP grade" },
-        { name: "Stearic Acid", detail: "Oleochemical" },
+        { name: "Light Liquid Paraffin", detail: "IP / BP / commercial grade" },
         { name: "Soap Noodles 80:20", detail: "Oleochemical" },
       ],
     },
@@ -136,7 +136,7 @@ export const SECTIONS = {
         {
           icon: "boxes",
           title: "One supplier, many raw materials",
-          text: "Buy your surfactants, glycerine, fatty acids and soap noodles from one desk. Fewer vendors, one invoice, one person to call.",
+          text: "Buy your surfactants, glycerine, fatty acids, soap noodles and mineral oils from one desk. Fewer vendors, one invoice, one person to call.",
         },
         {
           icon: "package-check",
@@ -214,7 +214,7 @@ export const SECTIONS = {
     }),
     defaults: {
       eyebrow: "What we supply",
-      title: "Surfactants and oleochemicals from one order desk.",
+      title: "Surfactants, oleochemicals and mineral oils from one order desk.",
       intro:
         "Pick a category to see the grades, pack sizes and minimum quantities.",
       showCounts: true,
@@ -262,13 +262,13 @@ export const SECTIONS = {
         {
           icon: "droplet",
           title: "Cosmetics & Personal Care",
-          text: "Refined glycerine, CAPB, SLES, stearic acid and lauric acid.",
+          text: "Light liquid paraffin, petroleum jelly, glycerine, CAPB, SLES and stearic acid.",
           href: "/industries/cosmetics-personal-care",
         },
         {
           icon: "pill",
           title: "Pharmaceuticals",
-          text: "Refined glycerine in IP, BP and USP grade.",
+          text: "Refined glycerine (IP, BP, USP) and liquid paraffin (IP, BP).",
           href: "/industries/pharmaceuticals",
         },
         {
@@ -369,7 +369,7 @@ export const SECTIONS = {
     defaults: {
       items: [
         { source: "years", value: 24, suffix: "", label: "Years in the trade" },
-        { source: "products", value: 9, suffix: "", label: "Products in stock" },
+        { source: "products", value: 14, suffix: "", label: "Products in stock" },
         { source: "team", value: 35, suffix: "", label: "People on our team" },
         { source: "manual", value: 25, suffix: "+", label: "States we dispatch to" },
       ],

@@ -21,9 +21,9 @@ export const CATEGORY_MAP = {
   "/industrial-chemical.html": "/products",
   "/alcohol-solvents.html": "/products",
   "/detergent-raw-material.html": "surfactants",
-  "/light-liquid-paraffin.html": "/products",
+  "/light-liquid-paraffin.html": "mineral-oil-petroleum-jelly",
   "/cosmetic-raw-material.html": "oleochemicals",
-  "/paraffin-oil.html": "/products",
+  "/paraffin-oil.html": "mineral-oil-petroleum-jelly",
   "/refined-glycerine.html": "oleochemicals",
   "/food-additive.html": "/products",
   "/surfactants-cleansing-agents.html": "surfactants",
@@ -52,6 +52,11 @@ export const RENAMED = {
   "lauric-acid-99": "lauric-acid",
   "industrial-lauric-acid": "lauric-acid",
   "cocamidopropyl-betaine": "capb",
+  "light-liquid-paraffin-ip": "light-liquid-paraffin",
+  "light-liquid-paraffin-columbia": "light-liquid-paraffin",
+  "cosmetic-grade-white-oil": "light-liquid-paraffin",
+  "llp-white-oil": "light-liquid-paraffin",
+  "heavy-liquid-paraffin-ip": "heavy-liquid-paraffin",
 };
 
 const PATHS = new Map(PRODUCTS.map((p) => [p.s, `/products/${p.c}/${p.s}`]));

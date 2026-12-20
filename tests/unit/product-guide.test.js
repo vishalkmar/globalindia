@@ -80,7 +80,7 @@ describe("buyer's guide template", () => {
 
 describe("hero product content", () => {
   it("covers the hero products with every section, and each passes the admin schema", () => {
-    expect(Object.keys(HERO_CONTENT).sort()).toEqual(["refined-glycerine", "sles-70"]);
+    expect(Object.keys(HERO_CONTENT).sort()).toEqual(["light-liquid-paraffin", "refined-glycerine", "sles-70"]);
     for (const [slug, content] of Object.entries(HERO_CONTENT)) {
       expect(
         PRODUCTS.some((p) => p.s === slug),
