@@ -65,16 +65,7 @@ export function menuSchemaFor(location) {
 export const MENU_DEFAULTS = {
   HEADER: [
     { label: "Home", href: "/", children: [] },
-    {
-      label: "About",
-      href: "/about",
-      children: [
-        { label: "Company profile", href: "/about" },
-        { label: "Why Global India", href: "/why-us" },
-        { label: "Quality and documents", href: "/quality" },
-        { label: "Gallery", href: "/gallery" },
-      ],
-    },
+    { label: "About", href: "/about", children: [] },
     { label: "Products", href: "/products", children: [] },
     { label: "Industries", href: "/industries", children: [] },
     { label: "Insights", href: "/insights", children: [] },
@@ -116,8 +107,6 @@ export const MENU_DEFAULTS = {
   ],
   FOOTER_QUICK: [
     { label: "About us", href: "/about" },
-    { label: "Why Global India", href: "/why-us" },
-    { label: "Quality and documents", href: "/quality" },
     { label: "Industries we serve", href: "/industries" },
     { label: "Insights", href: "/insights" },
     { label: "FAQ", href: "/faq" },

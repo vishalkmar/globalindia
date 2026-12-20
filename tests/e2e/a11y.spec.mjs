@@ -18,7 +18,6 @@ const admin = { email: `e2e-a11y-${stamp}@test.local`, password: `A11y-Admin-${s
 const PUBLIC = [
   "/",
   "/about",
-  "/quality",
   "/products",
   "/products/light-liquid-paraffin",
   "/products/anionic-surfactants/sles-70",

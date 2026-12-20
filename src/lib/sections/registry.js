@@ -171,7 +171,7 @@ export const SECTIONS = {
       quoteAuthor: "Akash Rathod",
       quoteRole: "Proprietor",
       imageId: null,
-      cta: { text: "Read our story", href: "/about" },
+      cta: { text: "More about us", href: "/about" },
     },
     fields: [
       { name: "eyebrow", label: "Eyebrow" },

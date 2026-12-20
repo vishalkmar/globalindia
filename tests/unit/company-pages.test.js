@@ -102,24 +102,27 @@ describe("company page seed copy", () => {
     }
   });
 
-  it("covers about, why-us, quality and gallery (published) and careers (draft)", () => {
+  it("covers one about page (published) and careers (draft)", () => {
     const bySlug = Object.fromEntries(COMPANY_PAGES.map((p) => [p.slug, p.status]));
     expect(bySlug).toEqual({
       about: "PUBLISHED",
-      "why-us": "PUBLISHED",
-      quality: "PUBLISHED",
-      gallery: "PUBLISHED",
       careers: "DRAFT",
       "chemical-supplier-delhi": "PUBLISHED", // location pages, Phase 31
       "chemical-supplier-delhi-ncr": "PUBLISHED",
     });
   });
 
-  it("brand names come with the supplier disclaimer", () => {
-    const brands = COMPANY_PAGES.find((p) => p.slug === "quality").sections.find(
-      (s) => s.type === "brandList",
-    );
-    expect(brands.data.disclaimer).toMatch(/not their manufacturer/);
+  it("about brings why-us, quality, gallery and one FAQ together", () => {
+    expect(COMPANY_PAGES.find((p) => p.slug === "about").sections.map((s) => s.type)).toEqual([
+      "pageHero",
+      "factsTable",
+      "numberedValues",
+      "iconCards",
+      "packaging",
+      "gallery",
+      "faq",
+      "contactBlock",
+    ]);
   });
 });
 

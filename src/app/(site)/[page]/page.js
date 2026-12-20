@@ -4,7 +4,7 @@ import { managedMetadata, ManagedPage } from "@/components/site/ManagedPage";
 import { isNestedPageSlug, PAGE_SLUG, publishedPageSlugs } from "@/lib/pages";
 
 /**
- * Admin-managed company pages: /about, /why-us, /quality, /gallery, /careers and any page added later
+ * Admin-managed company pages: /about, /careers and any page added later
  * in Admin > Pages. Fixed routes (/products, /contact, ...) take priority over this one.
  *
  * ensureStatic = "navigation": a slug that was not prerendered waits for its full render instead of

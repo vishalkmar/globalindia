@@ -3,7 +3,7 @@ import { SECTIONS } from "../src/lib/sections/registry.js";
 /**
  * Company pages (Phase 11) with real copy from docs/Content.md and Memory.md.
  * Written like the people at the trading desk talk: plain, specific, no hype words.
- * Middle timeline years must be confirmed by the owner before launch (Memory.md §8).
+ * One About page (Dec 2026): why-us, quality and gallery live inside it (prisma/one-about-page.js).
  */
 
 const s = (type, data = {}) => ({ type, data: { ...SECTIONS[type].defaults, ...data } });
@@ -18,7 +18,7 @@ export const COMPANY_PAGES = [
     seo: {
       title: "About Global India | Chemical Raw Material Supplier, Burari Road, Delhi",
       description:
-        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. A team of 35, surfactants, oleochemicals and mineral oils in stock, dispatch across India.",
+        "Global India has supplied chemical raw materials from Burari Road, Delhi since 2002. Surfactants, oleochemicals and mineral oils, with COA, SDS and GST invoice.",
       noindex: false,
     },
     sections: [
@@ -28,122 +28,12 @@ export const COMPANY_PAGES = [
         intro:
           "Right grade, right paperwork, a straight answer on price and timing. That is what buyers have come to us for since the first order on Burari Road.",
       }),
-      s("richText", {
-        eyebrow: "Our story",
-        title: "From a handful of detergent raw materials to surfactants, oleochemicals and mineral oils.",
-        body: [
-          "<p>Akash Rathod started Global India in 2002 on Burari Road in North Delhi, supplying a handful of detergent raw materials to small soap and washing-powder makers in the area.</p>",
-          "<p>Customers kept asking for the next thing they needed, and the range grew one request at a time. Today we focus on three groups of materials: surfactants (SLES 70%, LABSA and transparent soap base), oleochemicals (refined and crude glycerine, stearic acid, lauric acid, soap noodles and CAPB) and mineral oils (light and heavy liquid paraffin, N70, N150 and white petroleum jelly).</p>",
-          "<p>Today a team of 35 handles sourcing, storage, packing and dispatch. We still serve the one-person soap unit that buys 50 kg at a time, and we now also supply larger plants that order by the drum and the truckload.</p>",
-        ].join(""),
-        aside: "Most of our customers found us for one product and stayed for ten.",
-      }),
-      s("timeline", {
-        eyebrow: "Milestones",
-        title: "How the business grew.",
-        items: [
-          {
-            year: "2002",
-            title: "Business started on Burari Road",
-            text: "Detergent raw materials for small soap and washing-powder makers in North Delhi.",
-          },
-          {
-            year: "2008",
-            title: "Soap and detergent range widened",
-            text: "Soap bases, soap noodles, LABSA and SLES added as customers grew.",
-          },
-          {
-            year: "2014",
-            title: "Paraffins and glycols",
-            text: "Light and heavy liquid paraffin, white oils and propylene glycol for cosmetic and pharma buyers.",
-          },
-          {
-            year: "2019",
-            title: "Food additives and cosmetic bases",
-            text: "Xanthan gum, citric and malic acid, sodium citrate, glycerine and shampoo bases.",
-          },
-          {
-            year: "2026",
-            title: "New website and online quotes",
-            text: "The full catalogue online, with quote and sample requests answered by the same team.",
-          },
-        ],
-      }),
       s("factsTable", {
         eyebrow: "Company profile",
         title: "Key facts.",
         useBusiness: true,
         rows: [{ label: "Product categories", value: "Surfactants, oleochemicals and mineral oils" }],
         note: "Details as registered. Ask us for any document you need for vendor registration.",
-      }),
-      s("visionMission"),
-      s("valuesList", {
-        eyebrow: "What we hold to",
-        title: "How we work, in plain words.",
-        items: [
-          {
-            lead: "Say what it is",
-            text: "The grade, purity and pack are described exactly as they are. If we do not have something, we say so the same day.",
-          },
-          {
-            lead: "Keep it in stock",
-            text: "Core lines are bought ahead so your production does not wait on our supplier.",
-          },
-          {
-            lead: "Paper with every batch",
-            text: "GST invoice, and COA and SDS wherever the producer issues them.",
-          },
-          {
-            lead: "Hold the price",
-            text: "A written quote is honoured for the period we commit to, even if the market moves.",
-          },
-          {
-            lead: "Answer the phone",
-            text: "Buyers speak to people who know the products, not a call centre.",
-          },
-          {
-            lead: "Pack sizes that fit",
-            text: "From 25 kg bags to 200 L drums, so smaller plants are not forced to overbuy.",
-          },
-        ],
-      }),
-      s("proprietorMessage"),
-      s("splitFeature", {
-        eyebrow: "Warehouse and logistics",
-        title: "Stock on Burari Road, dispatch across India.",
-        text: "Our warehouse in North Delhi sits close to the main road routes out of the city. Orders are packed, labelled and handed to the transporter, usually within seven working days of confirmation; stocked items often go the same week.",
-        bullets: [
-          "Bags of 25 kg and 50 kg, cans of 50 L, drums of 200 L",
-          "Batch and product name on every pack",
-          "Road transport to all major Indian cities",
-          "FOB arrangements for export enquiries",
-          "Samples for most products on request",
-        ],
-      }),
-      s("contactBlock", {
-        eyebrow: "Talk to us",
-        title: "Tell us what you make and what you need.",
-        text: "Send the product, grade, quantity and delivery city. We reply with a written quote, usually the same working day.",
-      }),
-    ],
-  },
-
-  {
-    slug: "why-us",
-    title: "Why Global India",
-    status: "PUBLISHED",
-    seo: {
-      title: "Why Buy From Global India | Raw Material Supplier in Delhi",
-      description:
-        "One supplier for surfactants, oleochemicals and mineral oils, practical pack sizes, COA and SDS with the batch, and written quotes held for the agreed period.",
-      noindex: false,
-    },
-    sections: [
-      s("pageHero", {
-        eyebrow: "Why buyers choose us",
-        title: "Fewer vendors, fewer surprises, one person to call.",
-        intro:
-          "Purchase managers tell us the same thing: they do not want the cheapest quote that changes next week. They want material that is the same every time, with the papers, on the day promised.",
       }),
       s("numberedValues", {
         eyebrow: "Four pillars",
@@ -166,88 +56,6 @@ export const COMPANY_PAGES = [
             text: "Written quotes, held for the agreed period. No hidden charges added at dispatch.",
           },
         ],
-      }),
-      s("iconCards", {
-        eyebrow: "At a glance",
-        title: "The practical benefits.",
-        intro: "",
-        items: [
-          {
-            icon: "boxes",
-            title: "One supplier, many materials",
-            text: "Surfactants, glycerine, fatty acids, soap noodles and mineral oils from one desk and one invoice.",
-          },
-          {
-            icon: "package-check",
-            title: "Buy what you use",
-            text: "MOQ from 50 kg for most items, 25 kg for some soap bases.",
-          },
-          {
-            icon: "file-check",
-            title: "Documents ready",
-            text: "COA and SDS sent with the quote when you ask, so QC can approve early.",
-          },
-          {
-            icon: "truck",
-            title: "India-wide dispatch",
-            text: "Road transport from Delhi to all major cities, usually within seven working days.",
-          },
-        ],
-      }),
-      s("stats"),
-      s("faq", {
-        eyebrow: "Before you order",
-        title: "Questions buyers ask us.",
-        items: [
-          {
-            q: "Can I visit or collect the material myself?",
-            a: "Yes. Call ahead so the order is packed and the paperwork is ready when you arrive.",
-          },
-          {
-            q: "Will the next batch be the same as the sample?",
-            a: "We supply the same grade from the same producers wherever possible and send the COA of the batch you receive. If a source changes, we tell you before dispatch.",
-          },
-          {
-            q: "Do you give credit?",
-            a: "First orders are on advance payment. Regular customers can discuss terms with us.",
-          },
-          {
-            q: "Can you source something that is not on the website?",
-            a: "Often, yes. Tell us the product, grade and monthly quantity and we will check with our producers.",
-          },
-        ],
-      }),
-      s("ctaBand"),
-    ],
-  },
-
-  {
-    slug: "quality",
-    title: "Quality and documents",
-    status: "PUBLISHED",
-    seo: {
-      title: "Quality, COA and SDS | Global India, Delhi",
-      description:
-        "How Global India checks, labels and documents every batch: COA, SDS/MSDS, TDS and GST invoice, batch traceability and practical packaging.",
-      noindex: false,
-    },
-    sections: [
-      s("pageHero", {
-        eyebrow: "Quality and documentation",
-        title: "The paperwork travels with the material.",
-        intro:
-          "A raw material is only as good as the proof that comes with it. Here is what we check, what we send, and what you can ask for.",
-      }),
-      s("richText", {
-        eyebrow: "How we check",
-        title: "Simple checks, done every time.",
-        body: [
-          "<p>Every consignment we receive is matched against the producer's COA for product, grade and batch number before it goes into stock. Packs are checked for damage and correct labelling.</p>",
-          "<p>When we pack your order we record the batch number on the dispatch note, so if you ever have a question about a delivery we can trace it back to the producer's batch.</p>",
-          "<p>We do not run our own laboratory. Where you need third-party testing for a specific parameter, tell us at the quote stage and we will arrange it or share the producer's test reports.</p>",
-        ].join(""),
-        aside:
-          "Specifications on this website are indicative. Always confirm against the COA supplied with your batch.",
       }),
       s("iconCards", {
         eyebrow: "Documents",
@@ -275,34 +83,6 @@ export const COMPANY_PAGES = [
             text: "Proper tax invoice with HSN codes on every consignment.",
           },
         ],
-      }),
-      s("process", {
-        eyebrow: "Traceability",
-        title: "From the producer's batch to your gate.",
-        intro: "",
-        steps: [
-          { title: "Received", text: "Matched to the producer's COA and batch before it enters stock." },
-          { title: "Stored", text: "Kept by product and batch, away from incompatible materials." },
-          { title: "Packed", text: "Labelled with product name and batch on every pack." },
-          {
-            title: "Dispatched",
-            text: "Batch noted on the dispatch papers, COA and SDS sent with the invoice.",
-          },
-        ],
-        cta: { text: "", href: "" },
-      }),
-      s("brandList", {
-        eyebrow: "Sourcing partners",
-        title: "Brands we stock and supply.",
-        intro:
-          "Alongside our own blends, we hold stock from established producers. These are their products, supplied by us.",
-        brands: [
-          { name: "Godrej", note: "SLES, AOS, SLS, refined glycerine" },
-          { name: "KLK Oleo", note: "Glycerine" },
-          { name: "Wilfarin", note: "Soap noodles" },
-        ],
-        disclaimer:
-          "Brand names belong to their owners. We are a supplier of these products, not their manufacturer. Ask us which source a particular batch comes from.",
       }),
       s("packaging", {
         eyebrow: "Packaging",
@@ -332,10 +112,28 @@ export const COMPANY_PAGES = [
           },
         ],
       }),
+      // Shows once photos are added in Admin > Gallery.
+      s("gallery", { eyebrow: "Gallery", title: "Our warehouse, stock and dispatch.", showFilters: true }),
       s("faq", {
-        eyebrow: "Quality questions",
-        title: "Asked by QC teams.",
+        eyebrow: "Before you order",
+        title: "Questions buyers ask us.",
         items: [
+          {
+            q: "Can I visit or collect the material myself?",
+            a: "Yes. Call ahead so the order is packed and the paperwork is ready when you arrive.",
+          },
+          {
+            q: "Will the next batch be the same as the sample?",
+            a: "We supply the same grade from the same producers wherever possible and send the COA of the batch you receive. If a source changes, we tell you before dispatch.",
+          },
+          {
+            q: "Do you give credit?",
+            a: "First orders are on advance payment. Regular customers can discuss terms with us.",
+          },
+          {
+            q: "Can you source something that is not on the website?",
+            a: "Often, yes. Tell us the product, grade and monthly quantity and we will check with our producers.",
+          },
           {
             q: "Can I get the COA before I place the order?",
             a: "Yes, for stocked items we can share a recent COA with the quote. The final COA is for the batch you receive.",
@@ -348,29 +146,17 @@ export const COMPANY_PAGES = [
             q: "What if a delivery does not match the COA?",
             a: "Tell us within seven days with the batch number. We will check with the producer and replace or credit material that is out of specification.",
           },
+          {
+            q: "Do you test the material yourselves?",
+            a: "We match every consignment against the producer's COA for product, grade and batch, but we do not run our own laboratory. If you need third-party testing for a parameter, tell us at the quote stage.",
+          },
         ],
       }),
-      s("ctaBand"),
-    ],
-  },
-
-  {
-    slug: "gallery",
-    title: "Gallery",
-    status: "PUBLISHED",
-    seo: {
-      title: "Gallery | Global India Warehouse and Dispatch, Delhi",
-      description: "Photos of the Global India warehouse, stock and dispatch on Burari Road, Delhi.",
-      noindex: false,
-    },
-    sections: [
-      s("pageHero", {
-        eyebrow: "Gallery",
-        title: "Our warehouse, stock and dispatch.",
-        intro: "Real photos from Burari Road. Filter by what you want to see.",
+      s("contactBlock", {
+        eyebrow: "Talk to us",
+        title: "Tell us what you make and what you need.",
+        text: "Send the product, grade, quantity and delivery city. We reply with a written quote, usually the same working day.",
       }),
-      s("gallery", { showFilters: true }),
-      s("ctaBand"),
     ],
   },
 

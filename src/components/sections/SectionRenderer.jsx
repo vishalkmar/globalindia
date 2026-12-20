@@ -1,4 +1,4 @@
-import { getClientLogos, getFeaturedProducts, getLatestPosts, getTestimonials } from "@/lib/sections/data";
+import { getClientLogos, getFeaturedProducts, getGalleryItems, getLatestPosts, getTestimonials } from "@/lib/sections/data";
 import { getSiteChrome } from "@/lib/site-chrome";
 
 import { ProductFamilies } from "./CategorySections";
@@ -77,6 +77,7 @@ const HAS_DATA = {
   featuredProducts: async (d) => (await getFeaturedProducts(d.limit)).length > 0,
   clientLogos: async () => (await getClientLogos()).length > 0,
   testimonials: async () => (await getTestimonials()).length > 0,
+  gallery: async () => (await getGalleryItems()).length > 0,
   insights: async (d) => (await getLatestPosts(d.limit)).length > 0,
 };
 

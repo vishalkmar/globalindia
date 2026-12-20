@@ -5,7 +5,7 @@ import { PrismaClient } from "@prisma/client";
 import { ARGON2_OPTIONS } from "../../src/lib/auth/argon-params.js";
 import { png, signInWithOtp } from "./helpers.mjs";
 
-/** Phase 11: About, Why Us, Quality, Gallery (+ admin gallery manager), Careers as a draft, real 404s. */
+/** Phase 11: one About page with the gallery (+ admin gallery manager), Careers as a draft, real 404s. */
 
 const db = new PrismaClient();
 const stamp = Date.now();
@@ -34,38 +34,15 @@ test.afterAll(async () => {
   await db.$disconnect();
 });
 
-test("about page tells the story with timeline, facts and the proprietor's note", async ({ page }) => {
+test("one about page: facts, why us, documents, packs and questions", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/same promise since 2002/);
-  await expect(page).toHaveTitle(/About Global India/);
-  await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByText("About us")).toBeVisible();
-  for (const h of [
-    "How the business grew.",
-    "Key facts.",
-    "How we work, in plain words.",
-    "Why we still answer the phone ourselves.",
-  ]) {
+  for (const h of ["Key facts.", "What you can expect on every order.", "Certificate of Analysis", "Pack sizes that match real orders."])
     await expect(page.getByRole("heading", { name: h })).toBeVisible();
-  }
-  await expect(page.getByText("07BMMPA5592C1Z4").first()).toBeVisible();
-  await expect(page.getByText("Akash Rathod").first()).toBeVisible();
-  const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
-  expect(canonical).toMatch(/\/about$/);
-});
-
-test("why us and quality pages render their sections; FAQ opens", async ({ page }) => {
-  await page.goto("/why-us");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/one person to call/);
-  await expect(page.getByRole("heading", { name: "What you can expect on every order." })).toBeVisible();
-
-  await page.goto("/quality");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/paperwork travels with the material/);
-  await expect(page.getByRole("heading", { name: "Certificate of Analysis" })).toBeVisible();
-  await expect(page.getByText("Godrej", { exact: true })).toBeVisible();
-  await expect(page.getByText(/not their manufacturer/)).toBeVisible();
-  const q = page.getByText("Can I get the COA before I place the order?");
-  await q.click();
+  await expect(page.getByRole("heading", { name: "How the business grew." })).toHaveCount(0);
+  await page.getByText("Can I get the COA before I place the order?").click();
   await expect(page.getByText(/share a recent COA with the quote/)).toBeVisible();
+  expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(/\/about$/);
 });
 
 test("draft pages and unknown slugs return a real 404 status", async ({ request }) => {
@@ -118,7 +95,7 @@ test("gallery: editor adds photos with categories, visitors filter and open them
   await expect(page.getByText("Gallery saved.")).toBeVisible();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/p11-admin-gallery-1280.png`, fullPage: true });
 
-  await page.goto("/gallery");
+  await page.goto("/about");
   const filters = page.getByRole("group", { name: "Filter photos" });
   await expect(filters.getByRole("button")).toHaveText(["All", "Dispatch", "Warehouse"]);
   const grid = page.getByRole("list", { name: "Photos" });
@@ -144,7 +121,7 @@ test("gallery: editor adds photos with categories, visitors filter and open them
   await page.getByRole("button", { name: "Hide Soda ash on the racks" }).click();
   await page.getByRole("button", { name: "Save gallery" }).click();
   await expect(page.getByText("Gallery saved.")).toBeVisible();
-  await page.goto("/gallery");
+  await page.goto("/about");
   await expect(page.getByRole("list", { name: "Photos" }).getByRole("listitem")).toHaveCount(1);
   await expect(page.getByRole("group", { name: "Filter photos" })).toHaveCount(0);
 });
