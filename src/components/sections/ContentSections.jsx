@@ -16,6 +16,8 @@ import { getMedia } from "@/lib/site-data";
 import { imageForText, STOCK } from "@/lib/stockImages";
 import { cn } from "@/lib/utils";
 
+import { WhyWholesale } from "./AboutSections";
+
 const hasHeading = (d) => d.eyebrow || d.title || d.intro;
 const Heading = ({ d, align }) =>
   hasHeading(d) ? <SectionHeading eyebrow={d.eyebrow} title={d.title} intro={d.intro} align={align} /> : null;
@@ -173,7 +175,8 @@ const VALUE_ICONS = [FlaskConical, Boxes, FileCheck2, Handshake];
 const STAT_ICONS = { years: CalendarDays, products: Package, categories: Boxes, team: Users };
 
 /* 08 — numbered values 01-04 */
-export function NumberedValues({ data, tone }) {
+export function NumberedValues({ data, tone, ctx }) {
+  if (ctx?.page?.slug === "about") return <WhyWholesale data={data} />;
   return (
     <Section tone={tone}>
       <Container className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
@@ -428,7 +431,8 @@ export function Process({ data, tone, ctx }) {
 }
 
 /* 14 — FAQ with FAQPage structured data */
-export function Faq({ data, tone }) {
+export function Faq({ data, tone, ctx }) {
+  const photo = ctx?.page?.slug === "about" ? STOCK.warehousePallets : STOCK.drumsWarehouse;
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -444,7 +448,7 @@ export function Faq({ data, tone }) {
         <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <Heading d={data} />
           <div className="relative hidden aspect-[16/10] overflow-hidden rounded-[calc(var(--r-card)+6px)] shadow-md lg:block">
-            <Image src={STOCK.drumsWarehouse.src} alt={STOCK.drumsWarehouse.alt} fill sizes="440px" className="object-cover" />
+            <Image src={photo.src} alt={photo.alt} fill sizes="440px" className="object-cover" />
             <span
               aria-hidden="true"
               className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,color-mix(in_oklab,var(--c-band)_70%,transparent))]"

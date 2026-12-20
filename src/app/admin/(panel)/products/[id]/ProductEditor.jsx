@@ -129,7 +129,7 @@ function groups({ categories, isNew, canPublish, showPrice }) {
     },
     {
       id: "guide",
-      title: "Buyer's guide (product page)",
+      title: "Product page text",
       fields: [
         {
           name: "content",
@@ -141,7 +141,7 @@ function groups({ categories, isNew, canPublish, showPrice }) {
             { name: "whatIsIt", label: "What is it?", type: "textarea", rows: 4, maxLength: 2000 },
             {
               name: "howMade",
-              label: "How it is made or sourced",
+              label: "How it is made or sourced (not shown on the website)",
               type: "textarea",
               rows: 4,
               maxLength: 2000,
@@ -159,7 +159,7 @@ function groups({ categories, isNew, canPublish, showPrice }) {
             },
             {
               name: "askSupplier",
-              label: "Questions to ask the supplier",
+              label: "Questions to ask the supplier (not shown on the website)",
               type: "repeater",
               itemLabel: "question",
               max: 12,
@@ -171,7 +171,7 @@ function groups({ categories, isNew, canPublish, showPrice }) {
             { name: "storage", label: "Storage and handling", type: "textarea", rows: 3, maxLength: 1500 },
             {
               name: "pricingFactors",
-              label: "Supply and pricing factors",
+              label: "Supply and pricing factors (not shown on the website)",
               type: "repeater",
               itemLabel: "factor",
               max: 10,

@@ -7,9 +7,9 @@ const EVERY_MS = 6000;
 /**
  * Product slides with autoplay, arrows, swipe and thumbnails. Slides are rendered on the server and
  * only shown/hidden here. Autoplay stops on hover, focus, the pause button and reduced motion.
- * @param {{ slides: React.ReactNode[], thumbs: { name: string, node: React.ReactNode }[] }} props
+ * @param {{ label: string, slides: React.ReactNode[], thumbs: { name: string, node: React.ReactNode }[] }} props
  */
-export function HeroCarousel({ slides, thumbs }) {
+export function HeroCarousel({ slides, thumbs, label }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
@@ -40,7 +40,7 @@ export function HeroCarousel({ slides, thumbs }) {
     <div
       role="group"
       aria-roledescription="carousel"
-      aria-label="Our products"
+      aria-label={label}
       className="relative"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}

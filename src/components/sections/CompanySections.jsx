@@ -36,6 +36,7 @@ import { getMedia } from "@/lib/site-data";
 import { STOCK } from "@/lib/stockImages";
 import { cn, formatBytes } from "@/lib/utils";
 
+import { AboutHero } from "./AboutSections";
 import { GalleryGrid } from "./GalleryGrid";
 
 const Heading = ({ d }) =>
@@ -78,44 +79,6 @@ function HeroCopy({ data, ctx, secondary }) {
         </Button>
       </div>
     </div>
-  );
-}
-
-/* About: slanted photo mosaic (big warehouse + two stacked) with an "Established" card. */
-async function AboutHero({ data, ctx, image }) {
-  return (
-    <section className="relative isolate overflow-hidden bg-surface" aria-labelledby="page-title">
-      <div className="container-site hero-in grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-12">
-        <HeroCopy data={data} ctx={ctx} secondary={{ href: "/downloads", text: "Download company profile", icon: FileDown }} />
-        <div className="relative hidden h-[32rem] gap-3 sm:grid sm:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" aria-hidden="true">
-          <div className="relative overflow-hidden [clip-path:polygon(18%_0,100%_0,82%_100%,0_100%)]">
-            {image ? (
-              <MediaImage asset={image} aspect="3:4" priority sizes="40vw" className="h-full w-full" />
-            ) : (
-              <Image src={STOCK.drumsWarehouse.src} alt="" fill priority sizes="40vw" className="object-cover" />
-            )}
-          </div>
-          <div className="-ml-16 grid grid-rows-2 gap-3 py-8">
-            <div className="relative overflow-hidden [clip-path:polygon(22%_0,100%_0,90%_100%,10%_100%)]">
-              <Image src={STOCK.ibcStore.src} alt="" fill sizes="25vw" className="object-cover" />
-            </div>
-            <div className="relative overflow-hidden [clip-path:polygon(10%_0,90%_0,78%_100%,0_100%)]">
-              <Image src={STOCK.trucks.src} alt="" fill sizes="25vw" className="object-cover" />
-            </div>
-          </div>
-          {ctx.business?.established ? (
-            <div className="absolute bottom-10 left-[30%] flex items-center gap-3 rounded-card bg-band px-5 py-4 text-band-ink shadow-lg">
-              <CalendarDays className="size-7 text-accent" strokeWidth={1.75} />
-              <span className="text-lg leading-tight font-bold">
-                Established
-                <br />
-                since {ctx.business.established}.
-              </span>
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </section>
   );
 }
 

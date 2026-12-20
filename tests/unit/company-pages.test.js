@@ -112,14 +112,12 @@ describe("company page seed copy", () => {
     });
   });
 
-  it("about brings why-us, quality, gallery and one FAQ together", () => {
+  it("about covers the company, why buy wholesale and what we deal in", () => {
     expect(COMPANY_PAGES.find((p) => p.slug === "about").sections.map((s) => s.type)).toEqual([
       "pageHero",
       "factsTable",
       "numberedValues",
-      "iconCards",
-      "packaging",
-      "gallery",
+      "productFamilies",
       "faq",
       "contactBlock",
     ]);

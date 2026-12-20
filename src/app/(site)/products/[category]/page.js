@@ -1,22 +1,24 @@
-import { ArrowRight, ChevronDown, FileCheck, Phone } from "lucide-react";
+import { ArrowRight, ChevronDown, FileCheck } from "lucide-react";
 import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 
-import { CtaBand, Faq } from "@/components/sections/ContentSections";
-import { PhotoHero } from "@/components/site/PhotoHero";
+import { CtaBand } from "@/components/sections/ContentSections";
+import { Breadcrumb } from "@/components/site/Breadcrumb";
 import { ProductCard } from "@/components/site/ProductCard";
-import { Button } from "@/components/ui/Button";
+import { ProductSlides } from "@/components/site/ProductSlides";
 import { Eyebrow } from "@/components/ui/Card";
 import { Container, Section } from "@/components/ui/Layout";
 import Link from "@/components/ui/SmartLink";
 import { Table } from "@/components/ui/Table";
+import { Accordion } from "@/components/ui/Tabs";
 import { findRedirect, getCategoryPage, getCategorySlugs } from "@/lib/catalogue/data";
+import { toneFor } from "@/lib/catalogue/tones";
 import { siteUrl } from "@/lib/env";
 import { SECTIONS } from "@/lib/sections/registry";
 import { sanitizeRichText } from "@/lib/security/sanitize";
 import { jsonLd } from "@/lib/seo/jsonLd";
 import { getSiteChrome } from "@/lib/site-chrome";
-import { imageForText, STOCK } from "@/lib/stockImages";
+import { imageForText } from "@/lib/stockImages";
 import { SLUG_RE } from "@/lib/validation/catalogue";
 
 /**
@@ -45,8 +47,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-const QUOTE = "/contact#quote";
-
 export default async function CategoryPage({ params }) {
   const { category: slug } = await params;
   if (!SLUG_RE.test(slug)) notFound();
@@ -59,6 +59,8 @@ export default async function CategoryPage({ params }) {
   const chrome = await getSiteChrome();
   const guide = sanitizeRichText(c.guide ?? "");
   const base = siteUrl();
+
+  const products = c.products.map((p) => ({ ...p, category: { slug: c.slug, name: c.name } }));
 
   const rows = c.products.map((p) => ({
     id: p.id,
@@ -90,47 +92,26 @@ export default async function CategoryPage({ params }) {
     })),
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: c.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+
   return (
     <>
-      <PhotoHero
-        photo={c.image ? { src: c.image.url } : STOCK.drumsWarehouse}
-        crumbs={[
-          { label: "Products", href: "/products" },
-          { label: c.name },
-        ]}
-        eyebrow="Product category"
-        title={c.name}
-        lead={c.intro}
-        aside={
-          <dl className="hidden grid-cols-2 gap-3 sm:grid">
-            {[
-              [String(c.products.length), c.products.length === 1 ? "Product in stock" : "Products in stock"],
-              ["COA", "With every batch"],
-              ["GST", "Invoice every time"],
-              ["7 days", "Usual dispatch"],
-            ].map(([v, k]) => (
-              <div
-                key={k}
-                className="flex flex-col gap-1 rounded-card bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur"
-              >
-                <dt className="order-2 text-sm text-band-ink/70">{k}</dt>
-                <dd className="order-1 text-[1.75rem] leading-none font-extrabold tracking-tight text-band-ink">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        }
-      >
-        <div className="flex flex-wrap gap-3 pt-1">
-          <Button href={QUOTE} variant="onBand" size="lg">
-            Request a quote <ArrowRight aria-hidden="true" />
-          </Button>
-          {chrome.contact.phone ? (
-            <Button href={chrome.contact.phoneHref} variant="onBandOutline" size="lg">
-              <Phone aria-hidden="true" /> {chrome.contact.phone}
-            </Button>
-          ) : null}
+      <section style={toneFor(c.name)} aria-labelledby="page-title" className="bg-[var(--tint)]">
+        <div className="container-site flex flex-col gap-4 pt-6 pb-2 md:pt-8">
+          <Breadcrumb items={[{ label: "Products", href: "/products" }, { label: c.name }]} />
+          <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-6">
+            <h1 id="page-title" className="shrink-0 text-h2 text-[var(--deep)]">
+              {c.name}
+            </h1>
+            {c.intro ? <p className="max-w-2xl text-ink/80">{c.intro}</p> : null}
+          </div>
         </div>
-      </PhotoHero>
+        {products.length ? <ProductSlides products={products} label={`${c.name} products`} inCategory /> : null}
+      </section>
 
       <Section aria-labelledby="products-title">
         <Container className="flex flex-col gap-8">
@@ -148,9 +129,9 @@ export default async function CategoryPage({ params }) {
           {c.products.length ? (
             <>
               <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {c.products.map((p) => (
+                {products.map((p) => (
                   <li key={p.id} data-reveal>
-                    <ProductCard product={{ ...p, category: { slug: c.slug, name: c.name } }} />
+                    <ProductCard product={p} />
                   </li>
                 ))}
               </ul>
@@ -184,29 +165,27 @@ export default async function CategoryPage({ params }) {
         </Container>
       </Section>
 
-      {guide ? (
+      {guide || c.faqs.length ? (
         <Section tone="surface" aria-labelledby="guide-title">
           <Container className="grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
-            <div className="flex flex-col gap-3">
-              <Eyebrow>Buying guide</Eyebrow>
-              <h2 id="guide-title" className="text-h2">
-                What to check before you order {c.name}.
-              </h2>
+            <h2 id="guide-title" className="text-h2 lg:sticky lg:top-28 lg:self-start">
+              Choosing the right grade.
+            </h2>
+            <div className="flex flex-col gap-10">
+              {guide ? <div className="prose-site measure" dangerouslySetInnerHTML={{ __html: guide }} /> : null}
+              {c.faqs.length ? (
+                <>
+                  <Accordion items={c.faqs.map((f, n) => ({ id: `q${n}`, title: f.q, content: f.a }))} />
+                  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
+                </>
+              ) : null}
             </div>
-            <div className="prose-site measure" dangerouslySetInnerHTML={{ __html: guide }} />
           </Container>
         </Section>
       ) : null}
 
-      {c.faqs.length ? (
-        <Faq
-          tone={guide ? "white" : "surface"}
-          data={{ eyebrow: "Questions", title: `${c.name}: questions buyers ask.`, intro: "", items: c.faqs }}
-        />
-      ) : null}
-
       {c.related.length ? (
-        <Section tone={guide && !c.faqs.length ? "white" : "surface"} aria-labelledby="related-title">
+        <Section aria-labelledby="related-title">
           <Container className="flex flex-col gap-6">
             <h2 id="related-title" className="text-h3">
               More categories

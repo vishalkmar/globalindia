@@ -34,10 +34,10 @@ test.afterAll(async () => {
   await db.$disconnect();
 });
 
-test("one about page: facts, why us, documents, packs and questions", async ({ page }) => {
+test("one about page: facts, why buy wholesale, products and questions", async ({ page }) => {
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/same promise since 2002/);
-  for (const h of ["Key facts.", "What you can expect on every order.", "Certificate of Analysis", "Pack sizes that match real orders."])
+  for (const h of ["Key facts.", "Why buy wholesale from Global India?", "What we deal in."])
     await expect(page.getByRole("heading", { name: h })).toBeVisible();
   await expect(page.getByRole("heading", { name: "How the business grew." })).toHaveCount(0);
   await page.getByText("Can I get the COA before I place the order?").click();

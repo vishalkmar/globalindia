@@ -3,7 +3,7 @@ import { SECTIONS } from "../src/lib/sections/registry.js";
 /**
  * Company pages (Phase 11) with real copy from docs/Content.md and Memory.md.
  * Written like the people at the trading desk talk: plain, specific, no hype words.
- * One About page (Dec 2026): why-us, quality and gallery live inside it (prisma/one-about-page.js).
+ * One About page (Dec 2026): company, wholesale reasons and product list (prisma/about-wholesale.js).
  */
 
 const s = (type, data = {}) => ({ type, data: { ...SECTIONS[type].defaults, ...data } });
@@ -36,84 +36,23 @@ export const COMPANY_PAGES = [
         note: "Details as registered. Ask us for any document you need for vendor registration.",
       }),
       s("numberedValues", {
-        eyebrow: "Four pillars",
-        title: "What you can expect on every order.",
+        eyebrow: "",
+        title: "Why buy wholesale from Global India?",
+        intro: "One desk for the raw materials a soap, detergent, cosmetic or pharma unit buys every month.",
         items: [
-          {
-            title: "Honest specifications",
-            text: "Grade, purity, CAS number and pack size stated plainly. Specifications on the website are indicative; the COA with your batch is the final word.",
-          },
-          {
-            title: "Consistent stock",
-            text: "We keep our core lines in stock all year, so a reorder is a phone call, not a search.",
-          },
-          {
-            title: "Clear paperwork",
-            text: "GST invoice with every consignment. COA, SDS and TDS wherever the producer issues them.",
-          },
-          {
-            title: "Fair dealing",
-            text: "Written quotes, held for the agreed period. No hidden charges added at dispatch.",
-          },
+          { title: "Bulk and small packs", text: "From 25 kg bags to 200 L drums. Most products start at 50 kg, so you buy what you use." },
+          { title: "Rates in writing", text: "A written quote, held for the agreed period. No hidden charges added at dispatch." },
+          { title: "Stock all year", text: "We keep our core lines in stock all year, so a reorder is a phone call, not a search." },
+          { title: "GST invoice every time", text: "A proper tax invoice with HSN codes on every consignment." },
+          { title: "Papers for your QC", text: "COA and SDS with the material wherever the producer issues them." },
+          { title: "Dispatch across India", text: "Road transport from Delhi to all major cities, usually within seven working days." },
         ],
       }),
-      s("iconCards", {
-        eyebrow: "Documents",
-        title: "What you can ask for with your order.",
-        intro: "",
-        items: [
-          {
-            icon: "file-check",
-            title: "Certificate of Analysis",
-            text: "Batch-wise results from the producer for the parameters that matter for your grade.",
-          },
-          {
-            icon: "shield-check",
-            title: "Safety Data Sheet",
-            text: "SDS / MSDS with handling, storage and transport information.",
-          },
-          {
-            icon: "clipboard-check",
-            title: "Technical Data Sheet",
-            text: "Typical properties and recommended uses, where the producer publishes one.",
-          },
-          {
-            icon: "scale",
-            title: "GST invoice",
-            text: "Proper tax invoice with HSN codes on every consignment.",
-          },
-        ],
+      s("productFamilies", {
+        eyebrow: "",
+        title: "What we deal in.",
+        intro: "Every product below is available for wholesale orders. Open one for its grade, packs and minimum order.",
       }),
-      s("packaging", {
-        eyebrow: "Packaging",
-        title: "Pack sizes that match real orders.",
-        intro:
-          "Most products are available in more than one pack. Tell us your monthly use and we will suggest the most economical one.",
-        items: [
-          {
-            name: "25 kg bag",
-            spec: "HDPE / paper bag",
-            use: "Powders and soap bases for small and mid-size units.",
-          },
-          {
-            name: "50 kg bag",
-            spec: "HDPE bag with liner",
-            use: "Stearic acid and soap noodles for regular production.",
-          },
-          {
-            name: "50 L can",
-            spec: "HDPE carboy",
-            use: "Glycerine, CAPB and other liquids for smaller batches.",
-          },
-          {
-            name: "200 L drum",
-            spec: "MS / HDPE drum",
-            use: "LABSA, SLES, glycerine and CAPB for regular production.",
-          },
-        ],
-      }),
-      // Shows once photos are added in Admin > Gallery.
-      s("gallery", { eyebrow: "Gallery", title: "Our warehouse, stock and dispatch.", showFilters: true }),
       s("faq", {
         eyebrow: "Before you order",
         title: "Questions buyers ask us.",

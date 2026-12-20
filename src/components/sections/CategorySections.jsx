@@ -7,6 +7,8 @@ import { getCatalogue } from "@/lib/catalogue/data";
 import { toneFor } from "@/lib/catalogue/tones";
 import { cn } from "@/lib/utils";
 
+import { DealList } from "./AboutSections";
+
 /** Each category gets its own card style; a fourth category starts again from the first. */
 const STYLES = [
   { Card: ProductCard, grid: "sm:grid-cols-2 lg:grid-cols-3" },
@@ -93,7 +95,8 @@ export function CategorySections({ categories }) {
     });
 }
 
-/** Home page "products" section: every category from the catalogue. */
-export async function ProductFamilies() {
+/** Every category from the catalogue: full cards, or a short list on the About page. */
+export async function ProductFamilies({ data, ctx }) {
+  if (ctx?.page?.slug === "about") return <DealList data={data} />;
   return <CategorySections categories={await getCatalogue()} />;
 }
