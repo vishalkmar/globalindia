@@ -16,7 +16,7 @@ import { SECTIONS } from "@/lib/sections/registry";
 import { sanitizeRichText } from "@/lib/security/sanitize";
 import { jsonLd } from "@/lib/seo/jsonLd";
 import { getSiteChrome } from "@/lib/site-chrome";
-import { imageForText } from "@/lib/stockImages";
+import { imageForText, STOCK } from "@/lib/stockImages";
 import { SLUG_RE } from "@/lib/validation/catalogue";
 
 /**
@@ -93,7 +93,7 @@ export default async function CategoryPage({ params }) {
   return (
     <>
       <PhotoHero
-        photo={c.image ? { src: c.image.url } : imageForText(c.name)}
+        photo={c.image ? { src: c.image.url } : STOCK.drumsWarehouse}
         crumbs={[
           { label: "Products", href: "/products" },
           { label: c.name },

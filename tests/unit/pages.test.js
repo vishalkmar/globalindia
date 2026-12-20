@@ -44,7 +44,7 @@ describe("section registry", () => {
 
   it("the home layout uses only registered types and covers the 14 home sections", () => {
     expect(HOME_LAYOUT.every((t) => Object.hasOwn(SECTIONS, t))).toBe(true);
-    expect(HOME_LAYOUT).toHaveLength(14);
+    expect(HOME_LAYOUT).toHaveLength(6);
   });
 
   it("refuses unsafe links, markup and unknown icons", () => {

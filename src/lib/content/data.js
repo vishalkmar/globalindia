@@ -75,6 +75,7 @@ export async function getIndustryPage(slug) {
               purity: true,
               packSizes: true,
               moq: true,
+              summary: true,
               image: imageSelect,
               category: { select: { slug: true, name: true, family: true } },
             },

@@ -18,7 +18,7 @@ export default function GlobalError({ error, reset }) {
             The website is having a problem.
           </h1>
           <p style={{ lineHeight: 1.6 }}>
-            Please try again in a minute. For urgent orders call +91 80717 79152.
+            Please try again in a minute. For urgent orders, please call us.
           </p>
           {error?.digest ? (
             <p style={{ fontFamily: "monospace", fontSize: 13, color: "#5B6766" }}>

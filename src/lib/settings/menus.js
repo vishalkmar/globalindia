@@ -64,6 +64,7 @@ export function menuSchemaFor(location) {
 /** Seed defaults. Pages that do not exist yet are created in Phases 10-15 (no dead links at launch). */
 export const MENU_DEFAULTS = {
   HEADER: [
+    { label: "Home", href: "/", children: [] },
     {
       label: "About",
       href: "/about",

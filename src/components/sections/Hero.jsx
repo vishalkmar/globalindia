@@ -1,145 +1,106 @@
-import { ArrowRight, PackageCheck, ShieldCheck, Truck } from "lucide-react";
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 
+import { ProductPhoto } from "@/components/site/ProductCard";
 import { Button } from "@/components/ui/Button";
-import Link from "@/components/ui/SmartLink";
-import { getMedia } from "@/lib/site-data";
-import { STOCK } from "@/lib/stockImages";
+import { getCatalogue } from "@/lib/catalogue/data";
+import { toneFor } from "@/lib/catalogue/tones";
 
-/**
- * Home hero: full-bleed dark band over a warehouse photo (the admin's uploaded photo wins),
- * headline + actions on the left, a glass "in stock now" card on the right.
- */
-export async function Hero({ data, ctx }) {
-  const media = data.imageId ? await getMedia(data.imageId) : null;
-  const photo = media ? { src: media.url, alt: media.alt ?? "" } : STOCK.heroWarehouse;
-  const buttons = [data.primaryCta, data.secondaryCta].filter((b) => b?.text && b?.href);
+import { HeroCarousel } from "./HeroCarousel";
 
+const delay = (s) => ({ "--d": `${s}s` });
+
+function Slide({ p, first }) {
+  const facts = [
+    ["Grade", [p.grade, p.purity].filter(Boolean).join(" · ")],
+    ["Packs", p.packSizes?.slice(0, 2).join(", ")],
+    ["Minimum order", p.moq],
+  ].filter(([, v]) => v);
   return (
-    <section
-      className="relative isolate overflow-hidden bg-band text-band-ink"
-      aria-labelledby="hero-title"
-    >
-      {/* Photo + colour wash: readable text on the left, the photo shows through on the right. */}
-      <Image
-        src={photo.src}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        quality={70}
-        className="-z-20 object-cover object-center"
-      />
-      <div
+    <div style={toneFor(p.category.name)} className="relative isolate h-full overflow-hidden bg-[var(--tint)]">
+      <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--c-band)_0%,color-mix(in_oklab,var(--c-band)_92%,transparent)_38%,color-mix(in_oklab,var(--c-band)_62%,transparent)_70%,color-mix(in_oklab,var(--c-band)_35%,transparent)_100%)] max-lg:bg-[color-mix(in_oklab,var(--c-band)_86%,transparent)]"
+        className="absolute -top-40 -right-32 -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,white,transparent)] opacity-80"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_0%_100%,color-mix(in_oklab,var(--c-accent)_22%,transparent),transparent_60%)]"
-      />
-
-      <div className="container-site hero-in grid items-center gap-12 pt-14 pb-24 md:pt-20 md:pb-32 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-24 lg:pb-36">
-        <div className="flex flex-col items-start gap-6">
-          {data.eyebrow ? (
-            <p className="text-eyebrow">
-              <span aria-hidden="true" className="inline-block size-1.5 rounded-full bg-accent" />
-              {data.eyebrow}
+      <div className="container-site grid h-full items-center gap-8 pt-8 pb-32 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14 lg:pt-14">
+        <div className="order-2 flex flex-col items-start gap-5 lg:order-1">
+          <p className="hero-up rounded-pill bg-white/85 px-3.5 py-1.5 text-sm font-bold text-[var(--deep)]" style={delay(0.05)}>
+            {p.category.name}
+          </p>
+          <h2
+            className="hero-up text-[clamp(2.5rem,1.6rem+3.6vw,4.75rem)] leading-[1.02] font-extrabold tracking-[-0.035em] text-balance text-[var(--deep)]"
+            style={delay(0.12)}
+          >
+            {p.name}
+          </h2>
+          {p.summary ? (
+            <p className="hero-up max-w-xl text-lead text-ink/80" style={delay(0.2)}>
+              {p.summary}
             </p>
           ) : null}
-          <h1 id="hero-title" className="max-w-[18ch] text-display text-band-ink">
-            {data.title}
-          </h1>
-          {data.subtitle ? (
-            <p className="max-w-xl text-lead text-[color-mix(in_oklab,var(--c-band-ink)_78%,transparent)]">
-              {data.subtitle}
-            </p>
-          ) : null}
-          {buttons.length ? (
-            <div className="flex flex-wrap gap-3 pt-2">
-              {buttons.map((b, i) => (
-                <Button
-                  key={b.href + i}
-                  href={b.href}
-                  size="lg"
-                  variant={i === 0 ? "onBand" : "onBandOutline"}
-                >
-                  {b.text}
-                  {i === 0 ? <ArrowRight aria-hidden="true" /> : null}
-                </Button>
-              ))}
-            </div>
-          ) : null}
-          {data.trustFacts.length ? (
-            <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-5" data-testid="trust-facts">
-              {data.trustFacts.map((f) => (
-                <div key={f.label} className="flex flex-col gap-1.5">
-                  <dt className="order-2 text-sm text-[color-mix(in_oklab,var(--c-band-ink)_68%,transparent)]">
-                    {f.label}
-                  </dt>
-                  <dd className="order-1 font-display text-[2rem] leading-none font-extrabold tracking-tight text-band-ink">
-                    {f.value}
-                  </dd>
+          {facts.length ? (
+            <dl className="hero-up flex flex-wrap gap-x-8 gap-y-3" style={delay(0.28)}>
+              {facts.map(([k, v]) => (
+                <div key={k} className="flex flex-col">
+                  <dt className="text-sm text-ink/70">{k}</dt>
+                  <dd className="font-bold text-ink">{v}</dd>
                 </div>
               ))}
             </dl>
           ) : null}
-        </div>
-
-        {data.highlights.length ? (
-          <div className="relative hidden sm:block">
-            <aside
-              aria-label="In stock now"
-              className="relative overflow-hidden rounded-[calc(var(--r-card)+4px)] bg-[color-mix(in_oklab,var(--c-card)_96%,transparent)] text-ink shadow-[0_30px_80px_-20px_rgb(0_0_0/0.55)] ring-1 ring-white/20"
-            >
-              <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-3">
-                <p className="flex items-center gap-2 text-sm font-bold text-primary">
-                  <span aria-hidden="true" className="relative flex size-2">
-                    <span className="absolute inline-flex size-full rounded-full bg-success opacity-60 motion-safe:animate-ping" />
-                    <span className="relative inline-flex size-2 rounded-full bg-success" />
-                  </span>
-                  <PackageCheck aria-hidden="true" className="size-4" strokeWidth={2} /> In stock now
-                </p>
-                <span className="rounded-pill bg-surface px-2.5 py-1 text-xs font-semibold text-muted">
-                  {ctx.business.address.city}
-                </span>
-              </div>
-              <ul className="flex flex-col gap-1 px-3">
-                {data.highlights.map((h) => (
-                  <li
-                    key={h.name}
-                    className="flex items-center justify-between gap-3 rounded-btn px-2 py-2.5 transition-colors duration-200 hover:bg-surface"
-                  >
-                    <span className="flex min-w-0 flex-col">
-                      <span className="truncate font-semibold text-ink">{h.name}</span>
-                      <span className="truncate text-[0.8125rem] text-muted">{h.detail}</span>
-                    </span>
-                    <span className="shrink-0 rounded-pill bg-[color-mix(in_oklab,var(--c-success)_12%,transparent)] px-2 py-0.5 text-[0.6875rem] font-bold text-success">
-                      Ready
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-3 flex items-center justify-between gap-3 bg-surface px-5 py-3.5">
-                <span className="flex items-center gap-3 text-xs font-semibold text-muted">
-                  <span className="inline-flex items-center gap-1">
-                    <Truck aria-hidden="true" className="size-3.5" /> Same-week dispatch
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <ShieldCheck aria-hidden="true" className="size-3.5" /> COA with batch
-                  </span>
-                </span>
-                <Link
-                  href="/contact#quote"
-                  className="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-primary hover:underline"
-                >
-                  Get price <ArrowRight aria-hidden="true" className="size-4" />
-                </Link>
-              </div>
-            </aside>
+          <div className="hero-up flex flex-wrap gap-3 pt-1" style={delay(0.36)}>
+            <Button href={`/contact?product=${encodeURIComponent(p.slug)}#quote`} size="lg">
+              Get a quote <ArrowRight aria-hidden="true" />
+            </Button>
+            <Button href={`/products/${p.category.slug}/${p.slug}`} size="lg" variant="secondary">
+              View product
+            </Button>
           </div>
-        ) : null}
+        </div>
+        <div className="relative order-1 mx-auto w-full max-w-[16rem] sm:max-w-sm lg:order-2 lg:max-w-[30rem]">
+          <span
+            aria-hidden="true"
+            className="hero-ring absolute -inset-4 rounded-[50%_50%_3.25rem_3.25rem/50%_50%_3.25rem_3.25rem] border-2 border-dashed border-[color-mix(in_oklab,var(--deep)_30%,transparent)] lg:-inset-5"
+          />
+          <div className="hero-photo relative aspect-square overflow-hidden rounded-[50%_50%_2.5rem_2.5rem/50%_50%_2.5rem_2.5rem] bg-white shadow-[0_40px_80px_-40px_var(--deep)]">
+            <ProductPhoto product={p} priority={first} sizes="(min-width: 1024px) 480px, 384px" />
+          </div>
+          {p.applications?.slice(0, 2).map((a, i) => (
+            <span
+              key={a}
+              className={`hero-float absolute hidden rounded-pill bg-white px-4 py-2 text-sm font-bold text-[var(--deep)] shadow-lg sm:block ${i ? "-right-4 bottom-10" : "top-1/3 -left-10"}`}
+              style={delay(i * 1.4)}
+            >
+              {a}
+            </span>
+          ))}
+        </div>
       </div>
+    </div>
+  );
+}
+
+/** Home hero: a carousel of the products marked "featured" (or the first few), each with its own photo. */
+export async function Hero({ data }) {
+  const all = (await getCatalogue()).flatMap((c) =>
+    c.products.map((p) => ({ ...p, category: { slug: c.slug, name: c.name } })),
+  );
+  const featured = all.filter((p) => p.featured);
+  const products = (featured.length ? featured : all).slice(0, 8);
+  return (
+    <section aria-labelledby="hero-title">
+      <div className="bg-bg">
+        <h1 id="hero-title" className="container-site py-3.5 text-[0.9375rem] leading-snug font-semibold text-primary md:text-base">
+          {data.title}
+        </h1>
+      </div>
+      {products.length ? (
+        <HeroCarousel
+          slides={products.map((p, i) => (
+            <Slide key={p.id} p={p} first={i === 0} />
+          ))}
+          thumbs={products.map((p) => ({ name: p.name, node: <ProductPhoto product={p} sizes="64px" /> }))}
+        />
+      ) : null}
     </section>
   );
 }

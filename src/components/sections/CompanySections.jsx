@@ -14,6 +14,7 @@ import {
   Landmark,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Quote,
   ReceiptText,
@@ -693,8 +694,91 @@ export function IconCards({ data, ctx }) {
   );
 }
 
+/** Home page: how to reach us as tiles beside an address card that opens the map. */
+function HomeContact({ data, ctx }) {
+  const { business: b, contact } = ctx;
+  const a = b.address;
+  const address = [a.line1, a.line2, `${a.city} ${a.pin}`, a.country].filter(Boolean).join(", ");
+  const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${b.name}, ${address}`)}`;
+  const tiles = [
+    data.showPhone && contact.phone && [Phone, "Call us", contact.phone, contact.phoneHref],
+    contact.whatsappHref && [MessageCircle, "WhatsApp", "Chat with us", contact.whatsappHref],
+    data.showEmail && contact.email && [Mail, "Email", contact.email, `mailto:${contact.email}`],
+    b.hours && [Clock, "Open", b.hours],
+  ].filter(Boolean);
+  return (
+    <section className="bg-surface py-14 md:py-20" aria-labelledby="home-contact">
+      <Container className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        <div className="flex flex-col justify-between gap-8">
+          <div data-reveal className="flex flex-col items-start gap-4">
+            <h2
+              id="home-contact"
+              className="text-[clamp(1.875rem,1.4rem+1.8vw,3rem)] leading-[1.08] font-extrabold tracking-[-0.03em] text-primary"
+            >
+              {data.title}
+            </h2>
+            {data.text ? <p className="measure text-body text-muted">{data.text}</p> : null}
+            <CtaButton cta={data.cta} />
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {tiles.map(([Icon, label, value, href]) => (
+              <li
+                key={label}
+                data-reveal
+                className="group relative flex items-center gap-4 rounded-[1.5rem] bg-card p-5 sm:last:odd:col-span-2 shadow-[0_0_0_1px_var(--hairline),var(--sh-sm)]"
+              >
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-t-full rounded-b-xl bg-primary text-primary-ink">
+                  <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="text-sm text-muted">{label}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      {...(href.startsWith("https:") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="font-bold break-words text-ink group-hover:text-primary after:absolute after:inset-0"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <span className="font-bold text-ink">{value}</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {data.showAddress ? (
+          <a
+            data-reveal
+            href={mapHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group map-placeholder relative flex min-h-96 flex-col justify-end overflow-hidden rounded-[2rem] p-4 shadow-md"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-[32%] left-1/2 inline-flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-ink shadow-lg ring-8 ring-[color-mix(in_oklab,var(--c-primary)_18%,transparent)] transition-transform duration-300 motion-safe:group-hover:-translate-y-[65%]"
+            >
+              <MapPin className="size-7" strokeWidth={1.75} />
+            </span>
+            <span className="flex flex-col gap-2 rounded-[1.5rem] bg-card p-5 shadow-md">
+              <span className="font-bold text-ink">{address}</span>
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-primary">
+                Open in Google Maps{" "}
+                <ArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </span>
+          </a>
+        ) : null}
+      </Container>
+    </section>
+  );
+}
+
 /* Contact block (todo 16) */
 export function ContactBlock({ data, tone, ctx }) {
+  if (ctx.page.slug === "home") return <HomeContact data={data} ctx={ctx} />;
   const a = ctx.business.address;
   // Dark band: the ask on the left, how to reach us in the middle, a road photo fading in on the right.
   return (

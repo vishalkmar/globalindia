@@ -13,7 +13,7 @@ import { getSetting } from "@/lib/site-data";
 export const metadata = {
   title: "Contact Us and Request a Quote",
   description:
-    "Ask Global India, Burari Road, Delhi for a quote or a sample on WhatsApp. Or call +91 80717 79152, Monday to Saturday, 10 am to 7 pm.",
+    "Ask Global India, Burari Road, Delhi for a quote or a sample on WhatsApp. Open Monday to Saturday, 10 am to 7 pm.",
   alternates: { canonical: "/contact" },
 };
 

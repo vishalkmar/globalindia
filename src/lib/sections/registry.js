@@ -97,24 +97,6 @@ export const SECTIONS = {
           { name: "label", label: "Label", placeholder: "Supplying since" },
         ],
       },
-      {
-        name: "imageId",
-        label: "Hero photo",
-        type: "media",
-        folder: "pages",
-        hint: "A real photo of the warehouse, drums or bags, at least 1600 px wide. Without a photo the product list below is shown.",
-      },
-      {
-        name: "highlights",
-        label: "Product list shown next to the title (when there is no photo)",
-        type: "repeater",
-        itemLabel: "product",
-        max: 5,
-        fields: [
-          { name: "name", label: "Product" },
-          { name: "detail", label: "Grade and packs" },
-        ],
-      },
     ],
   },
 
@@ -581,22 +563,7 @@ Object.assign(SECTIONS, COMPANY_SECTIONS);
 export const SECTION_TYPES = Object.keys(SECTIONS);
 
 /** Order and set used for a brand-new home page (Design.md §7). */
-export const HOME_LAYOUT = [
-  "hero",
-  "featureTriad",
-  "aboutTeaser",
-  "productFamilies",
-  "featuredProducts",
-  "industries",
-  "numberedValues",
-  "stats",
-  "process",
-  "clientLogos",
-  "testimonials",
-  "insights",
-  "faq",
-  "ctaBand",
-];
+export const HOME_LAYOUT = ["hero", "aboutTeaser", "productFamilies", "contactBlock", "faq", "ctaBand"];
 
 /** Validate one section's data; unknown types are refused. */
 export function parseSection(type, data) {

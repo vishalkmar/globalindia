@@ -9,7 +9,6 @@ import { CountUp } from "@/components/ui/Motion";
 import Link from "@/components/ui/SmartLink";
 import { IconBox } from "@/components/ui/Static";
 import { Accordion } from "@/components/ui/Tabs";
-import { getCatalogue } from "@/lib/catalogue/data";
 import { getCatalogueTotals } from "@/lib/sections/data";
 import { iconFor } from "@/lib/sections/icons";
 import { jsonLd } from "@/lib/seo/jsonLd";
@@ -114,60 +113,6 @@ export async function AboutTeaser({ data, tone }) {
           {data.text ? <p className="measure text-body text-muted">{data.text}</p> : null}
           <LinkButton cta={data.cta} variant="primary" />
         </div>
-      </Container>
-    </Section>
-  );
-}
-
-/* 05 — one card per product category, straight from the catalogue */
-export async function ProductFamilies({ data, tone }) {
-  const categories = (await getCatalogue()).filter((c) => c.products.length);
-  if (!categories.length) return null;
-  return (
-    <Section tone={tone}>
-      <Container className="flex flex-col gap-10">
-        <Heading d={data} />
-        <ul className={cn("grid gap-5 sm:grid-cols-2", categories.length > 2 && "lg:grid-cols-3")}>
-          {categories.map((c) => {
-            const count = c.products.length;
-            const photo = imageForText(c.name);
-            return (
-              <li data-reveal key={c.id}>
-                <Link
-                  href={`/products/${c.slug}`}
-                  className="group relative isolate flex h-full min-h-[22rem] flex-col justify-end overflow-hidden rounded-[calc(var(--r-card)+4px)] p-6 text-white shadow-md transition-shadow duration-300 hover:shadow-lg"
-                >
-                  <Image
-                    src={photo.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                    className="-z-20 object-cover transition-transform duration-700 ease-[var(--ease-standard)] motion-safe:group-hover:scale-105"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(0_0_0/0.05)_0%,rgb(0_0_0/0.25)_40%,color-mix(in_oklab,var(--c-band)_94%,black)_100%)]"
-                  />
-                  {data.showCounts ? (
-                    <span className="absolute top-4 right-4 rounded-pill bg-white/90 px-3 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur">
-                      {count} {count === 1 ? "product" : "products"}
-                    </span>
-                  ) : null}
-                  <h3 className="text-h3 text-white">{c.name}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/80">
-                    {c.products.map((p) => p.name).join(", ")}
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-white">
-                    See the range
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-white text-primary transition-transform duration-300 group-hover:translate-x-1">
-                      <ArrowRight aria-hidden="true" className="size-4" />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
       </Container>
     </Section>
   );
@@ -499,7 +444,7 @@ export function Faq({ data, tone }) {
         <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
           <Heading d={data} />
           <div className="relative hidden aspect-[16/10] overflow-hidden rounded-[calc(var(--r-card)+6px)] shadow-md lg:block">
-            <Image src={STOCK.labPipette.src} alt={STOCK.labPipette.alt} fill sizes="440px" className="object-cover" />
+            <Image src={STOCK.drumsWarehouse.src} alt={STOCK.drumsWarehouse.alt} fill sizes="440px" className="object-cover" />
             <span
               aria-hidden="true"
               className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,color-mix(in_oklab,var(--c-band)_70%,transparent))]"

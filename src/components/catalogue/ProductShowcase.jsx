@@ -1,11 +1,11 @@
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import Image from "next/image";
 
-import { ProductCard } from "@/components/site/ProductCard";
+import { CategorySections } from "@/components/sections/CategorySections";
 import { Carousel } from "@/components/ui/Carousel";
 import { MediaImage } from "@/components/ui/MediaImage";
 import Link from "@/components/ui/SmartLink";
-import { imageForProduct, imageForText } from "@/lib/stockImages";
+import { imageForProduct } from "@/lib/stockImages";
 
 const withCategory = (p, c) => ({ ...p, category: { slug: c.slug, name: c.name } });
 
@@ -74,46 +74,6 @@ function FeaturedSlide({ p, index, total }) {
   );
 }
 
-/** Full-width photo banner that opens a category. */
-function CategoryBanner({ c }) {
-  const n = c.products.length;
-  return (
-    <div
-      data-reveal
-      className="relative isolate flex min-h-44 flex-col justify-end gap-4 overflow-hidden rounded-[calc(var(--r-card)+8px)] p-6 text-white shadow-md md:min-h-52 md:flex-row md:items-end md:justify-between md:p-8"
-    >
-      <Image
-        src={imageForText(c.name).src}
-        alt=""
-        fill
-        sizes="(min-width: 1280px) 1200px, 100vw"
-        className="-z-20 object-cover"
-      />
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--c-band)_96%,black)_0%,color-mix(in_oklab,var(--c-band)_80%,transparent)_50%,rgb(0_0_0/0.15)_100%)]"
-      />
-      <div className="flex max-w-2xl flex-col gap-2">
-        <h2 id={`cat-${c.slug}`} className="text-h2 text-white">
-          {c.name}
-        </h2>
-        {c.intro ? <p className="text-[0.9375rem] text-white/80">{c.intro}</p> : null}
-      </div>
-      <div className="flex shrink-0 flex-wrap items-center gap-3">
-        <span className="rounded-pill bg-white/15 px-3 py-1.5 text-sm font-semibold ring-1 ring-white/25">
-          {n} {n === 1 ? "product" : "products"}
-        </span>
-        <Link
-          href={`/products/${c.slug}`}
-          className="inline-flex items-center gap-2 rounded-pill bg-white px-4 py-2 text-sm font-bold text-primary shadow-md transition-transform hover:translate-x-0.5"
-        >
-          View category <ArrowRight aria-hidden="true" className="size-4" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
 /** Products hub default view (no search): a slider of featured products, then every category in full. */
 export function ProductShowcase({ categories }) {
   const featured = categories
@@ -121,7 +81,7 @@ export function ProductShowcase({ categories }) {
     .slice(0, 8);
 
   return (
-    <div className="flex flex-col gap-16 md:gap-20">
+    <div className="flex flex-col gap-10">
       {featured.length ? (
         <section aria-labelledby="featured-title">
           <Carousel
@@ -139,21 +99,9 @@ export function ProductShowcase({ categories }) {
           </Carousel>
         </section>
       ) : null}
-
-      {categories
-        .filter((c) => c.products.length)
-        .map((c) => (
-          <section key={c.id} className="flex flex-col gap-8" aria-labelledby={`cat-${c.slug}`} data-testid="hub-category">
-            <CategoryBanner c={c} />
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {c.products.map((p) => (
-                <li key={p.id} data-reveal>
-                  <ProductCard product={withCategory(p, c)} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="mx-[calc(50%-50vw)]">
+        <CategorySections categories={categories} />
+      </div>
     </div>
   );
 }

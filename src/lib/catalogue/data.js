@@ -26,6 +26,7 @@ const listProductSelect = {
   form: true,
   packSizes: true,
   moq: true,
+  summary: true,
   applications: true,
   featured: true,
   image: imageSelect,

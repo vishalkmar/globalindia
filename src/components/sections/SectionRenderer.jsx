@@ -1,6 +1,7 @@
 import { getClientLogos, getFeaturedProducts, getLatestPosts, getTestimonials } from "@/lib/sections/data";
 import { getSiteChrome } from "@/lib/site-chrome";
 
+import { ProductFamilies } from "./CategorySections";
 import {
   BrandList,
   ContactBlock,
@@ -26,7 +27,6 @@ import {
   Industries,
   NumberedValues,
   Process,
-  ProductFamilies,
   Stats,
 } from "./ContentSections";
 import { ClientLogos, FeaturedProducts, Insights, Testimonials } from "./DataSections";
@@ -66,7 +66,7 @@ const COMPONENTS = {
 };
 
 /** Sections that draw their own background; the rest alternate white / surface down the page. */
-const SELF_TONED = new Set(["hero", "pageHero", "stats", "ctaBand", "iconCards"]);
+const SELF_TONED = new Set(["hero", "pageHero", "stats", "ctaBand", "iconCards", "productFamilies"]);
 
 /**
  * Renders a page's sections in order. Backgrounds alternate automatically so editors can reorder

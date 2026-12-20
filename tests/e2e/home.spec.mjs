@@ -44,24 +44,13 @@ async function signIn(page) {
 
 test("visitor sees every home section with real copy and structured data", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Raw materials for food, cosmetics and cleaning products",
-  );
-  await expect(page.getByTestId("trust-facts")).toContainText("Supplying since");
-  for (const h of [
-    "Six families of raw materials, one order desk.",
-    "Who buys from us.",
-    "Four things we hold to on every order.",
-    "How an order works.",
-    "Asked before almost every first order.",
-  ]) {
-    await expect(page.getByRole("heading", { name: h })).toBeVisible();
-  }
-  await expect(page.getByRole("link", { name: /Food Ingredients & Additives/ }).first()).toHaveAttribute(
-    "href",
-    "/products?family=food",
-  );
-  await expect(page.getByText(`${new Date().getFullYear() - 2002}`, { exact: true }).first()).toBeVisible(); // years in the trade, computed
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Raw materials for soap, detergent and cosmetics");
+  const hero = page.getByRole("group", { name: "Our products" });
+  await hero.getByRole("button", { name: "Show LABSA" }).click();
+  await expect(hero.getByRole("heading", { name: "LABSA" })).toBeVisible();
+  for (const h of ["Surfactants", "Oleochemicals", "Mineral Oil & Petroleum Jelly", "Call, message or visit us."])
+    await expect(page.getByRole("heading", { name: h, exact: true })).toBeVisible();
+  await expect(page.getByTestId("hub-category")).toHaveCount(3);
   const faq = await page.$$eval('script[type="application/ld+json"]', (s) =>
     s.map((x) => JSON.parse(x.textContent)).find((j) => j["@type"] === "FAQPage"),
   );
